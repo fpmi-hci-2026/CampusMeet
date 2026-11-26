@@ -125,6 +125,19 @@
                 badge: 'L7',
                 icon: 'server',
                 desc: 'FastAPI бэкенд, HMAC-SHA256 крипто-билеты, 53 теста (pytest/unittest), Web каталог, Mobile AMOLED pass и Docker'
+            },
+            {
+                id: 'lab8',
+                num: 8,
+                title: 'Лабораторная работа №8',
+                shortTitle: 'Лаб. №8',
+                subtitle: 'Серверное, веб- и мобильное приложения и их интеграция',
+                path: 'pages/lab8.html',
+                report: 'reports/Lab8_report.md',
+                status: 'done',
+                badge: 'L8',
+                icon: 'monitor',
+                desc: 'JWT-сессии, MCP на общей БД, Next.js веб-приложение (Lighthouse 97–100), Expo с офлайн-режимом, Semgrep CI'
             }
         ],
 
@@ -192,6 +205,7 @@
         if (p.includes('lab5')) return 'lab5';
         if (p.includes('lab6')) return 'lab6';
         if (p.includes('lab7')) return 'lab7';
+        if (p.includes('lab8')) return 'lab8';
         if (p.includes('lab8')) return 'lab8';
         if (p.includes('wiki')) return 'wiki';
         return 'portal';

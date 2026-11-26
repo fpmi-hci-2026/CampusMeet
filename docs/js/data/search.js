@@ -13,6 +13,12 @@ window.CampusMeetData.searchRegistry = [
     { id: 'lab7-ci-docker', url: 'pages/lab7.html#lab7-ci-docker', title: 'Лаб. №7: Dockerfile, Docker Compose и GitHub Actions CI', category: 'Лабораторная 7', keywords: 'docker dockerfile compose ci cd github actions render деплой контейнеризация' },
     { id: 'lab7-report-view', url: 'pages/lab7.html#lab7-report-view', title: 'Лаб. №7: Академический отчет (встроенный)', category: 'Лабораторная 7', keywords: 'отчет lab7_report markdown fastapi hmac тесты docker' },
     { id: 'report-lab7', url: 'pages/lab7.html#report-lab7', title: 'Отчет: Лабораторная работа №7', category: 'Отчеты', keywords: 'lab7_report отчет лаб 7 fastapi сервер api' },
+    { id: 'lab8-overview', url: 'pages/lab8.html#lab8-overview', title: 'Лаб. №8: Серверное, веб- и мобильное приложения', category: 'Лабораторная 8', keywords: 'next.js expo react native веб мобильное приложение интеграция api' },
+    { id: 'lab8-server', url: 'pages/lab8.html#lab8-server', title: 'Лаб. №8: JWT, сессии и MCP-сервер на общей БД', category: 'Лабораторная 8', keywords: 'jwt refresh сессии pbkdf2 mcp inspector агент claude cursor' },
+    { id: 'lab8-clients', url: 'pages/lab8.html#lab8-clients', title: 'Лаб. №8: Веб и мобильное приложения (офлайн-режим)', category: 'Лабораторная 8', keywords: 'афиша билеты qr офлайн сканер волонтер expo next' },
+    { id: 'lab8-quality', url: 'pages/lab8.html#lab8-quality', title: 'Лаб. №8: Lighthouse, W3C, Chrome/Firefox/WebKit', category: 'Лабораторная 8', keywords: 'lighthouse доступность wcag w3c валидатор скриншоты safari webkit firefox' },
+    { id: 'lab8-ci', url: 'pages/lab8.html#lab8-ci', title: 'Лаб. №8: CI, Semgrep и SonarCloud', category: 'Лабораторная 8', keywords: 'github actions semgrep sonarcloud quality gate docker render eas' },
+    { id: 'report-lab8', url: 'pages/lab8.html#report-lab8', title: 'Отчет: Лабораторная работа №8', category: 'Отчеты', keywords: 'lab8_report отчет лаб 8 веб мобильное' },
     // Lab 6
     { id: 'lab6-overview', url: 'pages/lab6.html#lab6-overview', title: 'Лаб. №6: Тестирование и оценка качества интерфейса', category: 'Лабораторная 6', keywords: 'тестирование оценка юзабилити качество sus goms tlm treejack карточная сортировка чек-листы' },
     { id: 'lab6-performance', url: 'pages/lab6.html#lab6-performance', title: 'Лаб. №6: Метрики производительности, SUM и Scorecard', category: 'Лабораторная 6', keywords: 'task success time-on-task ошибки sum вильсон доверительный интервал лепестковая диаграмма scorecard' },
