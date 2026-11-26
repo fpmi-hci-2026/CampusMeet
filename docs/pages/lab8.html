@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusMeet / EventHub — Лабораторная работа №8: Серверное, веб- и мобильное приложения</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <script>
+        (function() {
+            var t = null;
+            try { t = localStorage.getItem('cm_theme'); } catch(e) {}
+            if (!t) {
+                t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            }
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+    <style>
+        .lab8-shot { margin: 20px 0; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-secondary); }
+        .lab8-shot img { display: block; width: 100%; height: auto; }
+        .lab8-shot figcaption { padding: 10px 14px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px solid var(--border-subtle); }
+        .lab8-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+        .lab8-table th, .lab8-table td { padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+        .lab8-table th { background: var(--surface-secondary); color: var(--text-secondary); font-weight: 700; }
+        .lab8-num { text-align: center !important; font-variant-numeric: tabular-nums; font-weight: 700; }
+        .lab8-good { color: #047857; }
+        [data-theme="dark"] .lab8-good { color: #34d399; }
+        .lab8-terminal { background: #09090b; color: #e4e4e7; border-radius: var(--radius-md); padding: 16px 20px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; line-height: 1.6; overflow-x: auto; white-space: pre; }
+        .lab8-report-card { background: var(--surface-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 40px 48px; }
+        @media (max-width: 768px) { .lab8-report-card { padding: 20px 16px; } }
+    </style>
+</head>
+<body data-page="lab8">
+
+    <!-- Mobile Topbar -->
+    <header class="mobile-topbar">
+        <a href="../index.html" class="mobile-brand">
+            <img src="../assets/favicon.svg" alt="CampusMeet Logo">
+            <span>CampusMeet</span>
+        </a>
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <button class="theme-toggle-btn" type="button" aria-label="Переключить тему оформления" title="Светлая / Темная тема">
+                <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+            <button id="mobile-hamburger" class="hamburger-btn" type="button" aria-label="Открыть навигацию">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar">
+        <div class="sidebar-header">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span class="brand-badge" style="margin-bottom: 0;">ПЧМИ • ФПМИ БГУ</span>
+                <button class="theme-toggle-btn" type="button" aria-label="Переключить тему оформления" title="Светлая / Темная тема">
+                    <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
+            </div>
+            <h1>CampusMeet</h1>
+            <p>Платформа студенческих митапов, хакатонов и офлайн-чекина</p>
+            <button class="omnibox-trigger-btn" type="button" aria-label="Быстрый поиск">
+                <span class="omnibox-trigger-label">
+                    <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    Поиск по порталу...
+                </span>
+                <span class="kbd-shortcut">⌘K</span>
+            </button>
+        </div>
+
+        <div class="nav-section-title">Разделы портала</div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="../index.html" class="nav-link">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    <span>Главный портал</span>
+                    <span class="nav-badge">Hub</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="lab1.html" class="nav-link">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                    <span>Лабораторная №1</span>
+                    <span class="nav-badge">L1</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="lab2.html" class="nav-link">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                    <span>Лабораторная №2</span>
+                    <span class="nav-badge">L2</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="lab3.html" class="nav-link">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <span>Лабораторная №3</span>
+                    <span class="nav-badge">L3</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="lab4.html" class="nav-link">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    <span>Лабораторная №4</span>
+                    <span class="nav-badge">L4</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="lab5.html" class="nav-link">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                    <span>Лабораторная №5</span>
+                    <span class="nav-badge">L5</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="lab6.html" class="nav-link">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <span>Лабораторная №6</span>
+                    <span class="nav-badge">L6</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="lab7.html" class="nav-link">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+                    <span>Лабораторная №7</span>
+                    <span class="nav-badge">L7</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="lab8.html" class="nav-link active current-page">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+                    <span>Лабораторная №8</span>
+                    <span class="nav-badge" style="background: var(--action-primary-bg); color: #fff;">L8</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="wiki.html" class="nav-link">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                    <span>База знаний (Wiki)</span>
+                    <span class="nav-badge">Docs</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="nav-section-title">Содержание работы</div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#lab8-overview" class="nav-link active" onclick="switchTab('lab8-overview', this)">
+                    <span class="nav-num">01</span>
+                    <span>Паспорт и соответствие заданию</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#lab8-server" class="nav-link" onclick="switchTab('lab8-server', this)">
+                    <span class="nav-num">02</span>
+                    <span>Бекенд, JWT и MCP</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#lab8-clients" class="nav-link" onclick="switchTab('lab8-clients', this)">
+                    <span class="nav-num">03</span>
+                    <span>Веб и мобильное приложения</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#lab8-quality" class="nav-link" onclick="switchTab('lab8-quality', this)">
+                    <span class="nav-num">04</span>
+                    <span>Доступность и качество</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#lab8-ci" class="nav-link" onclick="switchTab('lab8-ci', this)">
+                    <span class="nav-num">05</span>
+                    <span>CI и проверка кода</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#lab8-report-view" class="nav-link" onclick="switchTab('lab8-report-view', this)">
+                    <span class="nav-num">06</span>
+                    <span>Академический отчет (MD)</span>
+                </a>
+            </li>
+        </ul>
+        <div class="nav-section-title">Материалы и отчеты</div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="../reports/Lab8_report.md" class="nav-link" id="report-lab8" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    <span>Отчет Лаб. №8 (MD)</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="https://github.com/fpmi-hci-2026/CampusMeet-Server" class="nav-link" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    <span>GitHub: CampusMeet-Server</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="https://github.com/fpmi-hci-2026/CampusMeet-Web" class="nav-link" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    <span>GitHub: CampusMeet-Web</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="https://github.com/fpmi-hci-2026/CampusMeet-Mobile" class="nav-link" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    <span>GitHub: CampusMeet-Mobile</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="https://www.figma.com/design/2OnyJ5J50I6kueehY3VDXa" class="nav-link" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="12" cy="12" r="3"></circle></svg>
+                    <span>Макеты Figma (ЛР5)</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content Area (#content matches layout.css) -->
+    <main id="content">
+        <div class="content-container">
+
+            <nav class="content-breadcrumbs" aria-label="Хлебные крошки">
+                <ol class="breadcrumbs-list">
+                    <li class="breadcrumb-item"><a href="../index.html">Главная</a></li>
+                    <li class="breadcrumb-separator">/</li>
+                    <li class="breadcrumb-item"><a href="lab8.html">Лабораторная работа №8</a></li>
+                    <li class="breadcrumb-separator">/</li>
+                    <li class="breadcrumb-item breadcrumb-active" id="active-breadcrumb-tab">Паспорт и соответствие заданию</li>
+                </ol>
+            </nav>
+
+            <!-- TAB 1: Overview -->
+            <section id="lab8-overview" class="tab-pane active">
+                <div class="section-header">
+                    <h2>Лабораторная работа №8: серверное, веб- и мобильное приложения</h2>
+                    <p>Завершённый бекенд с JWT-сессиями, MCP-сервер на базе данных проекта, адаптивное веб-приложение на Next.js, мобильное приложение на Expo с офлайн-режимом, CI с блокирующей проверкой качества.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-value lab8-good">76</div><div class="stat-label">тестов сервера, покрытие 86.7 %</div></div>
+                    <div class="stat-card"><div class="stat-value lab8-good">97–100</div><div class="stat-label">Lighthouse mobile Performance</div></div>
+                    <div class="stat-card"><div class="stat-value lab8-good">0</div><div class="stat-label">ошибок W3C на 11 страницах</div></div>
+                    <div class="stat-card"><div class="stat-value lab8-good">3</div><div class="stat-label">движка: Chrome, Firefox, WebKit</div></div>
+                </div>
+
+                <h3>Соответствие заданию</h3>
+                <div class="table-responsive">
+                    <table class="lab8-table">
+                        <thead><tr><th>Требование</th><th>Реализация</th><th>Подтверждение</th></tr></thead>
+                        <tbody>
+                            <tr><td>Бекенд: БД, сессии, аутентификация, валидация</td><td>PBKDF2, JWT + refresh-сессии, миграция 008_lab8, Pydantic</td><td>76 тестов, smoke, PostgreSQL в CI</td></tr>
+                            <tr><td>Адаптивная вёрстка веб-приложения</td><td>Next.js 16, CSS Modules + токены, <code>picture</code> AVIF/WebP, <code>clamp()</code>, safe-area</td><td>скриншоты 360/768/1440 в 3 браузерах</td></tr>
+                            <tr><td>Мобильное приложение и офлайн</td><td>Expo SDK 58, NativeTabs, кэш, сканер, очередь сканов</td><td>expo-doctor 20/20, бандлы iOS/Android</td></tr>
+                            <tr><td>Карточки, списки, фильтры, «корзина»</td><td>афиша, карточка, билеты, «Моя программа», кабинет</td><td>e2e Playwright</td></tr>
+                            <tr><td>Интеграция с API, JWT, ошибки</td><td>единый API-клиент, refresh-and-retry, ApiError</td><td>Vitest + e2e</td></tr>
+                            <tr><td>MCP + Inspector + чат-бот</td><td>11 tools на общей БД, <code>/assistant</code></td><td>MCP Inspector CLI (локально и в CI)</td></tr>
+                            <tr><td>Доступность и качество</td><td>контраст ≥ 4.5:1, клавиатура, label/input, h1–h3, тёмная тема</td><td>Lighthouse 100 Accessibility, vnu 0 ошибок</td></tr>
+                            <tr><td>CI и проверка качества</td><td>Semgrep (блокирующий), линтеры, аудит, SonarCloud*</td><td>actionlint, 4 репозитория</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 style="margin-top: 28px;">Команда</h3>
+                <div class="grid-2col" style="gap: 20px;">
+                    <div class="profile-card"><span class="persona-tag tag-primary">33 %</span><h3>Минчук Станислав</h3><p style="color: var(--text-muted); font-size: 0.9rem;">Срез «Аккаунт и сессии» (JWT, профиль — сервер, веб, мобильное) + инфраструктура: Docker, Compose, Render, Vercel, EAS.</p></div>
+                    <div class="profile-card"><span class="persona-tag tag-primary">33 %</span><h3>Иванова Виктория</h3><p style="color: var(--text-muted); font-size: 0.9rem;">Срез «Афиша и мероприятия» (каталог, CRUD, кабинет — сервер, веб, мобильное) + доступность и QA: Lighthouse, W3C, e2e, скриншоты.</p></div>
+                    <div class="profile-card"><span class="persona-tag tag-primary">33 %</span><h3>Шварцман Дидар</h3><p style="color: var(--text-muted); font-size: 0.9rem;">Срез «Билеты, вход и ИИ» (QR, офлайн-чекин, MCP, ассистент — сервер, веб, мобильное) + CI/CD, отчёт и портал.</p></div>
+                </div>
+            </section>
+
+            <!-- TAB 2: Server -->
+            <section id="lab8-server" class="tab-pane">
+                <div class="section-header">
+                    <h2>Бекенд, JWT-сессии и MCP-сервер</h2>
+                    <p>37 операций REST API, refresh-токены с ротацией, отзыв сессии при выходе, MCP на той же базе данных, что и сайт.</p>
+                </div>
+                <div class="mermaid">
+sequenceDiagram
+    participant C as Клиент
+    participant A as FastAPI
+    participant DB as SQLite
+    C->>A: POST /auth/login
+    A->>A: PBKDF2-SHA256
+    A->>DB: INSERT user_sessions (sha256 refresh)
+    A-->>C: JWT (sub, role, sid, 15 мин) + refresh
+    C->>A: GET /me (Bearer)
+    A->>DB: сессия не отозвана?
+    A-->>C: 200
+    C->>A: POST /auth/refresh
+    A-->>C: новая пара (ротация)
+    C->>A: POST /auth/logout
+    A->>DB: revoked_at = now()
+                </div>
+                <h3>Проверка MCP-сервера официальным Inspector</h3>
+                <pre class="lab8-terminal">$ bash scripts/inspector_check.sh
+### tools/list (summary)
+tools: 11
+ - list_events — Найти опубликованные мероприятия по названию, описанию и тегам
+ - check_event_capacity — Прочитать число свободных мест перед регистрацией
+ - get_event_details — Полная карточка мероприятия: описание, площадка, теги, заполненность
+ - get_event_schedule — Программа (доклады, аудитории, время) мероприятия
+ - register_for_event — Зарегистрировать текущего пользователя …
+ - list_my_tickets / get_my_schedule / add_to_my_schedule / remove_from_my_schedule …
+### tools/call register_for_event → "status": "registered", "isError": false</pre>
+                <p style="color: var(--text-muted);">Тест <code>test_mcp_lab8_tools_share_database</code> подтверждает, что доклад, добавленный агентом через MCP, сразу виден в REST API (<code>GET /me/schedule</code>).</p>
+            </section>
+
+            <!-- TAB 3: Clients -->
+            <section id="lab8-clients" class="tab-pane">
+                <div class="section-header">
+                    <h2>Веб- и мобильное приложения</h2>
+                    <p>Дизайн-система ЛР5: монохромная редакционная основа, изумрудный только для статусов, Literata вместо Newsreader (нужна кириллица).</p>
+                </div>
+                <figure class="lab8-shot">
+                    <img src="../assets/lab8/sheet-desktop.webp" alt="Афиша на 1440 px в Chrome, Firefox и WebKit и кабинет организатора" loading="lazy">
+                    <figcaption>Desktop 1440 px: афиша в Chrome, Firefox, WebKit и кабинет организатора</figcaption>
+                </figure>
+                <figure class="lab8-shot">
+                    <img src="../assets/lab8/sheet-mobile-app.webp" alt="Экраны мобильного приложения на iPhone 15 Pro и Pixel 7" loading="lazy">
+                    <figcaption>Мобильное приложение (Expo): афиша, карточка, билеты, AMOLED-пропуск, программа, сканер; тёмная тема на Pixel 7</figcaption>
+                </figure>
+                <div class="grid-2col" style="gap: 20px;">
+                    <div class="profile-card"><span class="persona-tag tag-success">Web</span><h3>Next.js 16</h3><ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 0.9rem;"><li>SSR-афиша с фильтрами в URL</li><li>запись, лист ожидания, QR-билеты</li><li>«Моя программа» с пересечениями</li><li>кабинет: CRUD с If-Match, программа, статистика</li><li>ассистент и подключение MCP-агента</li></ul></div>
+                    <div class="profile-card"><span class="persona-tag tag-success">Mobile</span><h3>Expo SDK 58</h3><ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 0.9rem;"><li>нативные вкладки, pull-to-refresh, haptics</li><li>токены в SecureStore</li><li>QR-пропуск без сети</li><li>сканер: офлайн-манифест и очередь</li><li>пакетная синхронизация сканов</li></ul></div>
+                </div>
+            </section>
+
+            <!-- TAB 4: Quality -->
+            <section id="lab8-quality" class="tab-pane">
+                <div class="section-header">
+                    <h2>Доступность и качество</h2>
+                    <p>Lighthouse (mobile), W3C Nu Html Checker, кросс-браузерная проверка 360–1440 px.</p>
+                </div>
+                <div class="table-responsive">
+                    <table class="lab8-table">
+                        <thead><tr><th>Страница</th><th class="lab8-num">Performance</th><th class="lab8-num">Accessibility</th><th class="lab8-num">Best Practices</th><th class="lab8-num">SEO</th><th class="lab8-num">LCP</th></tr></thead>
+                        <tbody>
+                            <tr><td><code>/</code></td><td class="lab8-num lab8-good">99</td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num">0.8 s</td></tr>
+                            <tr><td><code>/events/…</code></td><td class="lab8-num lab8-good">97</td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num">0.8 s</td></tr>
+                            <tr><td><code>/assistant</code></td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num">0.9 s</td></tr>
+                            <tr><td><code>/login</code></td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num">0.9 s</td></tr>
+                            <tr><td><code>/tickets</code></td><td class="lab8-num lab8-good">99</td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num">0.6 s</td></tr>
+                            <tr><td><code>/schedule</code></td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num lab8-good">100</td><td class="lab8-num">0.6 s</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="color: var(--text-muted); margin-top: 12px;">Полные отчёты: <a href="../assets/lab8/qa/lighthouse-catalogue.html">афиша</a>, <a href="../assets/lab8/qa/lighthouse-event.html">мероприятие</a>. W3C: <a href="../assets/lab8/qa/w3c-validation.md">11 страниц, 0 ошибок</a>.</p>
+                <figure class="lab8-shot">
+                    <img src="../assets/lab8/sheet-browsers-catalogue.webp" alt="Афиша в Chrome, Firefox и WebKit на 360 и 768 px" loading="lazy">
+                    <figcaption>Афиша: строки — Chrome 158, Firefox 159, WebKit 27.2; столбцы — 360 и 768 px</figcaption>
+                </figure>
+                <figure class="lab8-shot">
+                    <img src="../assets/lab8/sheet-browsers-tickets.webp" alt="Страница билетов с QR-кодами в трёх браузерах" loading="lazy">
+                    <figcaption>Билеты с QR-кодами в трёх браузерах</figcaption>
+                </figure>
+            </section>
+
+            <!-- TAB 5: CI -->
+            <section id="lab8-ci" class="tab-pane">
+                <div class="section-header">
+                    <h2>CI и проверка качества кода</h2>
+                    <p>Сборка выполняется только после проверки качества и тестов. Action-ы закреплены по SHA коммитов.</p>
+                </div>
+                <div class="mermaid">
+flowchart LR
+    P[push / PR] --> Q[quality: lint, types, Semgrep, audit, SonarCloud*]
+    P --> T[tests: unit, e2e, MCP Inspector, PostgreSQL, W3C]
+    Q --> B[build: Docker / бандлы]
+    T --> B
+    B --> D[deploy*: Render / EAS]
+                </div>
+                <div class="table-responsive">
+                    <table class="lab8-table">
+                        <thead><tr><th>Репозиторий</th><th>Проверка качества</th><th>Тесты</th><th>Сборка</th></tr></thead>
+                        <tbody>
+                            <tr><td>Server</td><td>Ruff, Flake8, Semgrep, pip-audit</td><td>pytest ≥ 80 %, контракты, MCP, PostgreSQL</td><td>Docker + smoke → Render*</td></tr>
+                            <tr><td>Web</td><td>ESLint, tsc, Semgrep, npm audit</td><td>Vitest, Playwright, W3C</td><td>Docker-образ</td></tr>
+                            <tr><td>Mobile</td><td>ESLint, tsc, Semgrep, expo-doctor</td><td>Vitest</td><td>Hermes-бандлы, web → EAS*</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="color: var(--text-muted); margin-top: 12px;">* — при наличии секретов <code>SONAR_TOKEN</code>, <code>RENDER_DEPLOY_HOOK</code>, <code>EXPO_TOKEN</code>. Первый прогон Semgrep нашёл на сервере 16 замечаний; все исправлены (подробности — в разделе 11 отчёта).</p>
+            </section>
+
+            <!-- TAB 6: Report -->
+            <section id="lab8-report-view" class="tab-pane">
+                <div class="section-header">
+                    <h2>Академический отчет по лабораторной работе №8</h2>
+                    <p>Полный текст: бекенд, MCP, веб и мобильное приложения, доступность, CI, использование ИИ и журнал итераций</p>
+                </div>
+                <div class="profile-card" style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                        <div>
+                            <h3 style="margin: 0 0 4px 0;">Документ: docs/reports/Lab8_report.md</h3>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Отчёт встроен в страницу; полноэкранный просмотр — с оглавлением и скачиванием .md</p>
+                        </div>
+                        <a href="../reports/Lab8_report.md" class="btn btn-primary" data-report-id="lab8">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                            Открыть в полноэкранном просмотре
+                        </a>
+                    </div>
+                </div>
+                <div class="lab8-report-card">
+                    <div id="markdown-report-container" class="report-document">
+                        <div style="text-align: center; color: var(--text-muted); padding: 40px;">Загрузка академического отчета...</div>
+                    </div>
+                </div>
+            </section>
+
+            <nav class="page-nav-pager" aria-label="Навигация по разделам курса">
+                <a href="lab7.html" class="pager-card pager-prev">
+                    <span class="pager-caption">← ПРЕДЫДУЩИЙ РАЗДЕЛ</span>
+                    <span class="pager-title">Лабораторная работа №7</span>
+                    <span class="pager-desc">Разработка API и серверной части приложения</span>
+                </a>
+                <a href="wiki.html" class="pager-card pager-next">
+                    <span class="pager-caption">СЛЕДУЮЩИЙ РАЗДЕЛ →</span>
+                    <span class="pager-title">База знаний (Wiki)</span>
+                    <span class="pager-desc">Архитектурный паспорт экосистемы, схема БД и регламенты</span>
+                </a>
+            </nav>
+
+        </div>
+    </main>
+
+
+    <!-- Diagram Lightbox Dialog -->
+    <dialog id="lightbox-dialog" aria-labelledby="lightbox-title">
+        <div class="lightbox-header">
+            <div class="lightbox-meta">
+                <div class="lightbox-title" id="lightbox-title">Просмотр схемы</div>
+                <span class="lightbox-badge" id="lightbox-badge">SVG</span>
+            </div>
+            <div class="lightbox-controls">
+                <button class="lightbox-btn" id="lightbox-zoom-out" type="button" title="Уменьшить (−)">−</button>
+                <span class="lightbox-zoom-badge" id="lightbox-zoom-badge">100%</span>
+                <button class="lightbox-btn" id="lightbox-zoom-in" type="button" title="Увеличить (+)">+</button>
+                <button class="lightbox-btn" id="lightbox-zoom-reset" type="button" title="Сбросить (1:1)">1:1</button>
+                <button class="lightbox-btn" id="lightbox-fit-btn" type="button" title="Вписать в экран">Вписать</button>
+                <a class="lightbox-btn" id="lightbox-open-link" href="#" target="_blank" rel="noopener noreferrer" title="В новой вкладке">↗</a>
+                <button class="lightbox-btn" id="lightbox-close" type="button" title="Закрыть (Esc)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+            </div>
+        </div>
+        <div class="lightbox-body">
+            <img id="lightbox-img" src="" alt="Схема">
+            <div class="lightbox-footer-hints">
+                <span>Зажмите мышь для панорамирования</span> • <span>+ / − или Ctrl + колесо: масштаб</span> • <span>Esc: Закрыть</span>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Omnibox Search Dialog (⌘K) -->
+    <dialog id="omnibox-dialog" aria-label="Быстрый поиск">
+        <div class="omnibox-header">
+            <span class="omnibox-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+            <input type="text" id="omnibox-input" class="omnibox-input" placeholder="Поиск по разделам, диаграммам, User Stories...">
+            <button type="button" class="omnibox-close-btn" onclick="document.getElementById('omnibox-dialog').close()" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+        </div>
+        <ul id="omnibox-results" class="omnibox-results"></ul>
+    </dialog>
+
+    <!-- Vendor Libraries -->
+    <script src="../js/vendor/marked.min.js"></script>
+    <script src="../js/data/navigation.js"></script>
+
+    <!-- Structured Data Modules -->
+    <script src="../js/data/search.js"></script>
+    <script src="../js/data/reports.js"></script>
+
+    <!-- Client Functional Modules -->
+    <script src="../js/modules/renderers.js"></script>
+    <script src="../js/modules/router.js"></script>
+    <script src="../js/data/diagram-pages.js"></script>
+    <script src="../js/modules/diagram-gestures.js"></script>
+    <script src="../js/modules/lightbox.js"></script>
+    <script src="../js/modules/omnibox.js"></script>
+    <script src="../js/modules/report-viewer.js"></script>
+    <script src="../js/modules/ui.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // Load Academic Markdown Report (embedded via js/data/reports.js for offline use)
+        function slugifyHeading(text) {
+            return text.trim().toLowerCase()
+                .replace(/[^\p{L}\p{N}\s-]/gu, '')
+                .replace(/\s/g, '-');
+        }
+
+        function loadMarkdownReport() {
+            const container = document.getElementById('markdown-report-container');
+            if (!container) return;
+
+            const reportMd = (window.CampusMeetReports && window.CampusMeetReports['Lab8_report.md']) || '';
+            if (!reportMd) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">Отчет не найден. Откройте <a href="../reports/Lab8_report.md">Lab8_report.md</a>.</p>';
+                return;
+            }
+
+            if (typeof marked !== 'undefined') {
+                container.innerHTML = marked.parse(reportMd);
+            } else {
+                container.innerHTML = '<pre style="white-space: pre-wrap;">' + reportMd.replace(/</g, '&lt;') + '</pre>';
+                return;
+            }
+
+            // GitHub-style heading anchors so the report's table of contents works
+            const used = {};
+            container.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(function (h) {
+                let id = slugifyHeading(h.textContent);
+                if (used[id] !== undefined) { used[id] += 1; id += '-' + used[id]; } else { used[id] = 0; }
+                h.id = id;
+            });
+            container.addEventListener('click', function (e) {
+                const a = e.target.closest('a[href^="#"]');
+                if (!a) return;
+                const target = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+
+            // Render ```mermaid blocks as diagrams instead of raw source
+            container.querySelectorAll('pre > code.language-mermaid').forEach(function (code) {
+                const div = document.createElement('div');
+                div.className = 'mermaid';
+                div.textContent = code.textContent;
+                code.parentElement.replaceWith(div);
+            });
+            const reportPane = document.getElementById('lab8-report-view');
+            if (reportPane && reportPane.classList.contains('active') && typeof window.renderTabMermaid === 'function') {
+                window.renderTabMermaid(reportPane);
+            }
+
+            container.querySelectorAll('table').forEach(function (tbl) {
+                if (tbl.parentElement.classList.contains('table-responsive')) return;
+                const wrap = document.createElement('div');
+                wrap.className = 'table-responsive';
+                tbl.parentNode.insertBefore(wrap, tbl);
+                wrap.appendChild(tbl);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', loadMarkdownReport);
+    </script>
+</body>
+</html>

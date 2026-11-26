@@ -1,5 +1,12 @@
 # База знаний проекта CampusMeet (GitHub Wiki)
 
+## Лабораторная №8: приложения и интеграция (2026–2027)
+
+- [Академический отчет ЛР8](../docs/reports/Lab8_report.md) и [портал ЛР8](../docs/pages/lab8.html).
+- Серверное приложение, JWT-сессии и MCP: [CampusMeet-Server](https://github.com/fpmi-hci-2026/CampusMeet-Server).
+- Веб-приложение (Next.js): [CampusMeet-Web](https://github.com/fpmi-hci-2026/CampusMeet-Web); мобильное (Expo): [CampusMeet-Mobile](https://github.com/fpmi-hci-2026/CampusMeet-Mobile).
+- Проектирование промптов и правила проверки кода от ИИ: [AI_Engineering_Prompts.md](AI_Engineering_Prompts.md#4-лабораторная-8-проектирование-промптов-для-разработки-приложений).
+
 ## Лабораторная №4: API и интеграции (2026–2027)
 
 - [Академический отчет](../docs/reports/Lab4_report.md) и [портал ЛР4](../docs/pages/lab4.html).
