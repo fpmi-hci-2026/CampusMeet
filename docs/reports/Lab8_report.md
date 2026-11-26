@@ -464,6 +464,7 @@ flowchart LR
 | API (FastAPI, Docker) | Render, Frankfurt, free | https://campusmeet-api.onrender.com/api/v1 · Swagger: https://campusmeet-api.onrender.com/docs |
 | Веб-приложение (Next.js) | Vercel | https://campusmeet-web.vercel.app |
 | Мобильное приложение, web-сборка | Vercel | https://campusmeet-mobile.vercel.app |
+| Мобильное приложение, Android APK | EAS Build (`preview`, облачный API) | [страница сборки](https://expo.dev/accounts/silkfinik/projects/campusmeet/builds/92541cba-a1b6-484e-9b1c-236ed9a96f0b) · [скачать APK](https://expo.dev/artifacts/eas/A2SCbI63nes-gG3LCg0EuCpFZm3hiLPuMwtDerewkt0.apk) |
 | Мобильное приложение, нативно | Expo Go | `EXPO_PUBLIC_API_BASE_URL=https://campusmeet-api.onrender.com/api/v1 npx expo start --tunnel` |
 
 Секрет JWT сгенерирован Render и не хранится в репозитории; CORS ограничен доменами Vercel и локальными адресами разработки. Работа облачного стенда подтверждена тем же набором e2e-тестов Playwright (10/10: регистрация, запись на мероприятие, QR-билет, отмена, ассистент), запущенным против `campusmeet-web.vercel.app` и `campusmeet-api.onrender.com`. Особенность бесплатного тарифа Render: сервис засыпает через 15 минут без запросов (первый ответ ~30 с), а база SQLite на эфемерном диске пересоздаётся с демо-данными при каждом деплое.
