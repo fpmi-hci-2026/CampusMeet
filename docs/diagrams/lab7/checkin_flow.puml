@@ -1,0 +1,49 @@
+@startuml
+skinparam monochrome false
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+autonumber
+
+skinparam sequence {
+    ArrowColor #2563EB
+    ActorBorderColor #334155
+    LifeLineBorderColor #64748B
+    LifeLineBackgroundColor #F1F5F9
+    ParticipantBorderColor #334155
+    ParticipantBackgroundColor #EFF6FF
+    FontColor #0F172A
+    MessageAlign center
+    ParticipantPadding 12
+    BoxPadding 10
+}
+skinparam responseMessageBelowArrow true
+
+title Диаграмма верификации билетов и чекина волонтером\n<size:12><font color=#475569>Проверка HMAC-SHA256 подписи, предотвращение повторных проходов (409) и аудит в check_in_logs</font></size>
+
+actor "Волонтер\n(Дарья)" as Volunteer
+participant "FastAPI\n(/check-ins)" as API
+participant "Модуль\ncrypto.py" as Crypto
+database "База данных Store" as DB
+
+Volunteer -> API: POST /api/v1/events/.../check-ins\npayload: { client_scan_id, qr_payload }
+activate API
+API -> API: Проверка роли (volunteer) & event_staff
+API -> Crypto: verify_ticket_signature(token, event_id)
+activate Crypto
+Crypto --> API: Signature Valid (compare_digest = True)
+deactivate Crypto
+
+== СЦЕНАРИЙ А (Первичный проход): Билет 'registered' — Допуск разрешен (GRANTED) ==
+
+API -> DB: UPDATE tickets SET status='checked_in' WHERE id='tkt-001'\nINSERT INTO check_in_logs (verdict='GRANTED', operator_id='dar')
+DB --> API: Запись сохранена: { id: "chk-001", verdict: "GRANTED" }
+API --> Volunteer: 201 Created: { verdict: "GRANTED" }
+
+== СЦЕНАРИЙ Б (Повторное сканирование): Билет уже 'checked_in' — Проход заблокирован (409 Conflict) ==
+
+API -> DB: Статус билета: 'checked_in' (уже использован!)\nINSERT INTO check_in_logs (verdict='DENIED_ALREADY_USED')
+DB --> API: Зафиксирована повторная попытка прохода (409)
+API --> Volunteer: 409 Conflict: DENIED_ALREADY_USED
+deactivate API
+@enduml

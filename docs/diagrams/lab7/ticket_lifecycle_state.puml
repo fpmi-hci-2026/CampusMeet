@@ -1,0 +1,47 @@
+@startuml
+skinparam monochrome false
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundcorner 6
+skinparam nodesep 60
+skinparam ranksep 70
+skinparam ArrowColor #2563EB
+
+skinparam state {
+    BackgroundColor #EFF6FF
+    BorderColor #2563EB
+    FontColor #0F172A
+    AttributeFontColor #334155
+    StartColor #0F172A
+    EndColor #0F172A
+}
+
+title Конечный автомат жизненного цикла билета (Ticket States)\n<size:12><font color=#475569>Переходы состояний: регистрация, попадание в очередь, гашение билета и аннулирование</font></size>
+left to right direction
+
+state registered
+registered : • Сформирован HMAC токен
+registered : • Отображается активный QR-код
+
+state waitlisted
+waitlisted : • Запись в waitlist_entries
+waitlisted : • QR заблокирован (null)
+
+state checked_in
+checked_in : • Билет погашен волонтером
+checked_in : • Повторный вход запрещен
+
+state cancelled
+cancelled : • Билет аннулирован
+cancelled : • Квота передана в очередь
+
+[*] --> registered : [Квота есть]
+[*] --> waitlisted : [Мест нет / waitlist]
+waitlisted --> registered : FIFO авто-повышение
+registered --> checked_in : Check-in OK
+registered --> cancelled : DELETE /tickets/{id}
+waitlisted --> cancelled : Отказ от очереди
+checked_in --> [*] : Использован
+cancelled --> [*] : Аннулирован
+@enduml

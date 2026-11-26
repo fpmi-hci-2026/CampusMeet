@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
     <link rel="stylesheet" href="../css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
     <script>
         (function() {
             var t = null;
@@ -90,6 +91,41 @@
         .lab7-badge-success { background: rgba(16, 185, 129, 0.15); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.3); }
         .lab7-badge-purple { background: rgba(124, 58, 237, 0.15); color: #a78bfa; border: 1px solid rgba(124, 58, 237, 0.3); }
         .lab7-badge-amber { background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .interactive-widget {
+            background: var(--surface-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin: 24px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+        }
+        .interactive-widget h3 { margin-top: 0; }
+        .lab7-figure { margin: 28px 0; }
+        .lab7-figure h3, .lab7-figure h4 { margin-bottom: 10px; }
+        .lab7-diagram-stack { display: flex; flex-direction: column; gap: 28px; margin: 20px 0 28px; }
+        .lab7-diagram-stack h4 { margin-bottom: 10px; }
+        pre.lab7-terminal { white-space: pre; }
+        .lab7-input {
+            display: block; width: 100%; box-sizing: border-box; margin-top: 4px;
+            padding: 8px 12px; border-radius: var(--radius-sm);
+            border: 1px solid var(--border-default); background: var(--surface-primary);
+            color: var(--text-primary); font-family: inherit; font-size: 0.88rem;
+        }
+        .lab7-input:focus { outline: none; border-color: var(--action-primary-bg); }
+        .lab7-input-label { font-size: 0.75rem; color: var(--text-muted); }
+        .lab7-test-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        .lab7-test-table th, .lab7-test-table td { padding: 8px 14px; border-bottom: 1px solid var(--border-subtle); text-align: left; }
+        .lab7-test-table th { background: var(--surface-secondary); color: var(--text-secondary); font-weight: 700; position: sticky; top: 0; }
+        .lab7-report-card {
+            background: var(--surface-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 40px 48px;
+        }
+        @media (max-width: 768px) {
+            .lab7-report-card { padding: 20px 16px; }
+            .lab7-phone-frame { width: 100%; max-width: 320px; }
+        }
     </style>
 </head>
 <body data-page="lab7">
@@ -190,10 +226,10 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a href="lab7.html" class="nav-link active">
+                <a href="lab7.html" class="nav-link active current-page">
                     <svg class="icon icon-nav" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
                     <span>Лабораторная №7</span>
-                    <span class="nav-badge">L7</span>
+                    <span class="nav-badge" style="background: var(--action-primary-bg); color: #fff;">L7</span>
                 </a>
             </li>
             <li class="nav-item">
@@ -205,7 +241,7 @@
             </li>
         </ul>
 
-        <div class="nav-section-title">Содержание страницы</div>
+        <div class="nav-section-title">Содержание работы</div>
         <ul class="nav-menu">
             <li class="nav-item">
                 <a href="#lab7-overview" class="nav-link active" onclick="switchTab('lab7-overview', this)">
@@ -238,364 +274,424 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a href="#report-lab7" class="nav-link" onclick="switchTab('report-lab7', this)">
+                <a href="#lab7-report-view" class="nav-link" onclick="switchTab('lab7-report-view', this)">
                     <span class="nav-num">06</span>
-                    <span>Академический отчет</span>
+                    <span>Академический отчет (MD)</span>
+                </a>
+            </li>
+        </ul>
+        <div class="nav-section-title">Материалы и отчеты</div>
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="../reports/Lab7_report.md" class="nav-link" id="report-lab7" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    <span>Отчет Лаб. №7 (MD)</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="https://github.com/fpmi-hci-2026/CampusMeet-Server" class="nav-link" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    <span>GitHub: CampusMeet-Server</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="https://github.com/fpmi-hci-2026/CampusMeet" class="nav-link" target="_blank" rel="noopener noreferrer">
+                    <svg class="icon icon-nav" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    <span>GitHub: Организация</span>
                 </a>
             </li>
         </ul>
     </aside>
 
-    <!-- Main Content Area -->
-    <main id="main">
-        <header class="page-header">
-            <div class="page-meta">
-                <span class="meta-tag tag-primary">Лабораторная работа №7</span>
-                <span class="meta-tag tag-accent">FastAPI & Uvicorn</span>
-                <span class="meta-tag tag-success">53/53 Tests Passed</span>
-                <span class="meta-tag tag-info">Coverage 83%</span>
-            </div>
-            <h1>Разработка API и серверной части приложения</h1>
-            <p class="lead">
-                Реализация масштабируемой серверной архитектуры на базе FastAPI, Pydantic v2 и SQLite/PostgreSQL. Транзакционная обработка квот и очередей ожидания (Waitlist), криптографическая подпись билетов HMAC-SHA256 с защитой от скриншотов, адаптивный веб-каталог и мобильный пропуск AMOLED Pass для iPhone 16 Pro.
-            </p>
-            <div class="authors-bar">
-                <strong>Команда проекта:</strong> Минчук Станислав (FastAPI, Crypto, Docker), Иванова Виктория (Web & Mobile Clients, Pydantic, Pytest), Шварцман Дидар (DB Schema, CI/CD, Report & Docs Portal).
-                <br>
-                <strong>Преподаватель:</strong> Давидовская М.И., ст. преп. кафедры технологий программирования ФПМИ БГУ • Минск, 2026 г.
-            </div>
-        </header>
+    <!-- Main Content Area (#content matches layout.css) -->
+    <main id="content">
+        <div class="content-container">
 
-        <!-- KPI Grid -->
-        <div class="stats-grid">
-            <div class="stat-card">
-                <div class="stat-value">53</div>
-                <div class="stat-label">Автотестов пройдено (100% Passed)</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value">83%</div>
-                <div class="stat-label">Тестовое покрытие ядра (pytest-cov)</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value">33</div>
-                <div class="stat-label">Маршрута OpenAPI 3.0.3 реализовано</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-value">60 с</div>
-                <div class="stat-label">Период анти-скриншот таймера HMAC</div>
-            </div>
-        </div>
+            <!-- Breadcrumbs Navigation -->
+            <nav class="content-breadcrumbs" aria-label="Хлебные крошки">
+                <ol class="breadcrumbs-list">
+                    <li class="breadcrumb-item"><a href="../index.html">Главная</a></li>
+                    <li class="breadcrumb-separator">/</li>
+                    <li class="breadcrumb-item"><a href="lab7.html">Лабораторная работа №7</a></li>
+                    <li class="breadcrumb-separator">/</li>
+                    <li class="breadcrumb-item breadcrumb-active" id="active-breadcrumb-tab">Паспорт и стек FastAPI</li>
+                </ol>
+            </nav>
 
-        <!-- Section 1: Overview & Stack -->
-        <section id="lab7-overview" class="content-section active">
-            <h2>01. Архитектура сервера и стек технологий</h2>
-            <p>
-                Серверная часть платформы CampusMeet спроектирована по модульному принципу в репозитории <code>CampusMeet-Server</code> на выделенной ветке <code>lab7</code>.
-            </p>
-
-            <div class="two-col" style="margin-top: 24px;">
-                <div class="profile-card">
-                    <span class="persona-tag tag-primary">Технологический стек</span>
-                    <h3>Ключевые компоненты рантайма</h3>
-                    <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 0.9rem;">
-                        <li><strong>FastAPI 0.110+:</strong> Высокопроизводительный асинхронный ASGI-фреймворк с автоматической генерацией Swagger UI (<code>/docs</code>) и ReDoc (<code>/redoc</code>).</li>
-                        <li><strong>Pydantic v2.6+:</strong> Валидация входных DTO на Rust с нулевым накладным расходом.</li>
-                        <li><strong>Uvicorn (Standard):</strong> Асинхронный сервер с циклами uvloop и поддержкой HTTP/1.1 и WebSockets.</li>
-                        <li><strong>SQLite 3 (WAL mode) / PostgreSQL 16:</strong> Надежное транзакционное хранилище с внешними ключами и каскадными операциями.</li>
-                        <li><strong>RFC 7807 Problem Details:</strong> Унифицированная обработка всех исключений API.</li>
-                    </ul>
+            <!-- TAB 1: Overview -->
+            <section id="lab7-overview" class="tab-pane active">
+                <div class="section-header">
+                    <h2>Лабораторная работа №7: Разработка API и серверной части приложения</h2>
+                    <p>Реализация масштабируемой серверной архитектуры на базе FastAPI, Pydantic v2 и SQLite/PostgreSQL, клиентские экраны Web и Mobile, 53 автотеста, Docker и GitHub Actions CI</p>
                 </div>
 
-                <div class="profile-card">
-                    <span class="persona-tag tag-accent">Бизнес-логика</span>
-                    <h3>Инженерные особенности ЛР7</h3>
-                    <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 0.9rem;">
-                        <li><strong>Предотвращение овербукинга:</strong> Атомарная проверка вместимости аудитории в транзакции базы данных.</li>
-                        <li><strong>Очередь ожидания (Waitlist):</strong> Приоритетное авто-продвижение ожидающего участника при отмене чужого билета.</li>
-                        <li><strong>Идемпотентность (RFC 7231):</strong> Защита от двойного списания квот через заголовок <code>Idempotency-Key</code>.</li>
-                        <li><strong>HMAC-SHA256 подпись:</strong> Векторный QR-код с динамическим хешем, проверяемый онлайн и офлайн.</li>
-                    </ul>
+                <!-- Stats KPI Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #10b981;">53</div>
+                        <div class="stat-label">Автотестов пройдено (100% Passed)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #2563eb;">83%</div>
+                        <div class="stat-label">Тестовое покрытие ядра (pytest-cov)</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #8b5cf6;">33</div>
+                        <div class="stat-label">Маршрута OpenAPI 3.0.3 реализовано</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" style="color: #06b6d4;">60 с</div>
+                        <div class="stat-label">Период анти-скриншот таймера HMAC</div>
+                    </div>
                 </div>
-            </div>
 
-            <div style="margin-top: 28px;">
-                <h3>Контейнерная архитектура C4 (FastAPI, Клиенты, Хранилище)</h3>
-                <img src="../diagrams/lab7/c4_container_architecture.svg" alt="Контейнерная архитектура C4 экосистемы CampusMeet" style="width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: #ffffff; padding: 10px; margin-top: 8px;"/>
-            </div>
+                <div class="profile-card" style="margin-top: 24px;">
+                    <h3>Паспорт Лабораторной работы №7</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px;">
+                        Серверная часть платформы CampusMeet спроектирована по модульному принципу в репозитории <code>CampusMeet-Server</code> на выделенной ветке <code>lab7</code>. Транзакционная обработка квот и очередей ожидания (Waitlist), криптографическая подпись билетов HMAC-SHA256 с защитой от скриншотов, адаптивный веб-каталог и мобильный пропуск AMOLED Pass.
+                    </p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+                        <strong>Команда проекта:</strong> Минчук Станислав (FastAPI, Crypto, Docker), Иванова Виктория (Web &amp; Mobile Clients, Pydantic, Pytest), Шварцман Дидар (DB Schema, CI/CD, Report &amp; Docs Portal).<br>
+                        <strong>Преподаватель:</strong> Давидовская М.И., ст. преп. кафедры технологий программирования ФПМИ БГУ • Минск, 2026 г.
+                    </p>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" type="button" onclick="switchTab('lab7-report-view')">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                            Академический отчет Lab7_report.md
+                        </button>
+                        <button class="btn btn-secondary" type="button" onclick="switchTab('lab7-clients')">Клиентские экраны</button>
+                        <button class="btn btn-secondary" type="button" onclick="switchTab('lab7-crypto')">Симулятор HMAC-токена</button>
+                        <button class="btn btn-secondary" type="button" onclick="switchTab('lab7-tests')">Матрица тестов</button>
+                    </div>
+                </div>
 
-            <div class="lab7-terminal">
-# Проверка здоровья API
+                <h3 style="margin-top: 32px;">Архитектура сервера и стек технологий</h3>
+
+
+                <div class="grid-2col" style="margin-top: 24px; gap: 24px;">
+                    <div class="profile-card">
+                        <span class="persona-tag tag-primary">Технологический стек</span>
+                        <h3>Ключевые компоненты рантайма</h3>
+                        <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 0.9rem;">
+                            <li><strong>FastAPI 0.110+:</strong> Высокопроизводительный асинхронный ASGI-фреймворк с автоматической генерацией Swagger UI (<code>/docs</code>) и ReDoc (<code>/redoc</code>).</li>
+                            <li><strong>Pydantic v2.6+:</strong> Валидация входных DTO на Rust с нулевым накладным расходом.</li>
+                            <li><strong>Uvicorn (Standard):</strong> Асинхронный сервер с циклами uvloop и поддержкой HTTP/1.1 и WebSockets.</li>
+                            <li><strong>SQLite 3 (WAL mode) / PostgreSQL 16:</strong> Надежное транзакционное хранилище с внешними ключами и каскадными операциями.</li>
+                            <li><strong>RFC 7807 Problem Details:</strong> Унифицированная обработка всех исключений API.</li>
+                        </ul>
+                    </div>
+
+                    <div class="profile-card">
+                        <span class="persona-tag tag-accent">Бизнес-логика</span>
+                        <h3>Инженерные особенности ЛР7</h3>
+                        <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 0.9rem;">
+                            <li><strong>Предотвращение овербукинга:</strong> Атомарная проверка вместимости аудитории в транзакции базы данных.</li>
+                            <li><strong>Очередь ожидания (Waitlist):</strong> Приоритетное авто-продвижение ожидающего участника при отмене чужого билета.</li>
+                            <li><strong>Идемпотентность (RFC 7231):</strong> Защита от двойного списания квот через заголовок <code>Idempotency-Key</code>.</li>
+                            <li><strong>HMAC-SHA256 подпись:</strong> Векторный QR-код с динамическим хешем, проверяемый онлайн и офлайн.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lab7-figure">
+                    <h3>Контейнерная архитектура C4 (FastAPI, Клиенты, Хранилище)</h3>
+                    <img src="../diagrams/lab7/c4_container_architecture.svg" alt="Контейнерная архитектура C4 экосистемы CampusMeet" loading="lazy">
+                </div>
+
+                <pre class="lab7-terminal"># Проверка здоровья API
 curl -s http://127.0.0.1:8000/api/v1/health | jq
 {
   "status": "ok",
   "version": "1.0.0-lab7",
   "service": "CampusMeet API",
   "database": "connected"
-}
-            </div>
-        </section>
+}</pre>
+            </section>
 
-        <!-- Section 2: Clients -->
-        <section id="lab7-clients" class="content-section">
-            <h2>02. Клиентские модули: Web-каталог и Mobile AMOLED Pass</h2>
-            <p>
-                В соответствии с требованиями задания первой страницы разработаны два полнофункциональных клиентских интерфейса, напрямую взаимодействующих с API:
-            </p>
+            <!-- TAB 2: Web & Mobile clients -->
+            <section id="lab7-clients" class="tab-pane">
+                <div class="section-header">
+                    <h2>Клиентские модули: Web-каталог и Mobile AMOLED Pass</h2>
+                    <p>В соответствии с требованиями задания первой страницы разработаны два полнофункциональных клиентских интерфейса, напрямую взаимодействующих с API:</p>
+                </div>
 
-            <div class="two-col" style="align-items: flex-start; gap: 32px; margin-top: 24px;">
-                <!-- Web Client Preview -->
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                        <h3>Веб-клиент: Каталог мероприятий</h3>
-                        <span class="lab7-badge-pill lab7-badge-purple">SPA / Vanilla JS</span>
+
+                <div class="grid-2col" style="align-items: start; gap: 32px; margin-top: 24px;">
+                    <!-- Web Client Preview -->
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <h3>Веб-клиент: Каталог мероприятий</h3>
+                            <span class="lab7-badge-pill lab7-badge-purple">SPA / Vanilla JS</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px;">
+                            Смонтирован по маршруту <code>/web/</code>. Поддерживает поиск с дебаунсом 300мс, фильтрацию категорий, цветовую индикацию остатка мест и модальное окно регистрации с поддержкой листа ожидания.
+                        </p>
+
+                        <div class="lab7-web-preview">
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #27272a; padding-bottom: 12px; margin-bottom: 16px;">
+                                <div style="font-weight: 700; font-size: 1.1rem; color: #a78bfa;">CampusMeet Catalog</div>
+                                <span class="lab7-badge-pill lab7-badge-success">● API Online</span>
+                            </div>
+                            <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                                <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 4px 10px; background: #7c3aed; border-color: #7c3aed; color: #fff;">Все</button>
+                                <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 4px 10px; background: #18181b; border-color: #3f3f46; color: #e4e4e7;">Митапы</button>
+                                <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 4px 10px; background: #18181b; border-color: #3f3f46; color: #e4e4e7;">Хакатоны</button>
+                                <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 4px 10px; background: #18181b; border-color: #3f3f46; color: #e4e4e7;">Воркшопы</button>
+                            </div>
+                            <div style="background: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <strong>CampusMeet: AI & Web Tech</strong>
+                                    <span class="lab7-badge-pill lab7-badge-success">Свободно: 1 / 2</span>
+                                </div>
+                                <div style="font-size: 0.8rem; color: #a1a1aa; margin-top: 4px;">ФПМИ БГУ, ауд. 512 • 20 ноября, 14:00</div>
+                                <div style="margin-top: 10px; height: 6px; background: #27272a; border-radius: 3px; overflow: hidden;">
+                                    <div style="width: 50%; height: 100%; background: #10b981;"></div>
+                                </div>
+                            </div>
+                            <div style="background: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 12px;">
+                                <div style="display: flex; justify-content: space-between;">
+                                    <strong>BSU Winter AI Hackathon</strong>
+                                    <span class="lab7-badge-pill lab7-badge-purple">Свободно: 50 / 50</span>
+                                </div>
+                                <div style="font-size: 0.8rem; color: #a1a1aa; margin-top: 4px;">Хакатон-коворкинг БГУ • 5 декабря, 09:00</div>
+                                <div style="margin-top: 10px; height: 6px; background: #27272a; border-radius: 3px; overflow: hidden;">
+                                    <div style="width: 0%; height: 100%; background: #7c3aed;"></div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px;">
-                        Смонтирован по маршруту <code>/web/</code>. Поддерживает поиск с дебаунсом 300мс, фильтрацию категорий, цветовую индикацию остатка мест и модальное окно регистрации с поддержкой листа ожидания.
+
+                    <!-- Mobile Client Preview -->
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                            <h3>Мобильный клиент: AMOLED Pass</h3>
+                            <span class="lab7-badge-pill lab7-badge-success">iPhone 16 Pro AMOLED</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px;">
+                            Смонтирован по маршруту <code>/mobile/</code>. Эмулирует пропуск Apple/Google Wallet с динамической SVG QR-матрицей, 60-секундным анти-скриншот таймером и интерактивным сканером волонтера.
+                        </p>
+
+                        <div class="lab7-phone-frame">
+                            <div class="lab7-phone-notch"></div>
+                            <div style="font-size: 0.75rem; text-align: center; color: #a1a1aa; margin-bottom: 8px;">CAMPUSMEET PASS</div>
+                            <div class="lab7-ticket-card">
+                                <span class="lab7-badge-pill lab7-badge-success" id="mob-pass-status">● БИЛЕТ АКТИВЕН</span>
+                                <h4 style="margin: 8px 0 4px; font-size: 0.95rem; color: #f4f4f5;">CampusMeet 2026</h4>
+                                <div style="font-size: 0.75rem; color: #71717a;">ФПМИ БГУ, ауд. 512</div>
+
+                                <div class="lab7-qr-box">
+                                    <svg width="130" height="130" viewBox="0 0 25 25">
+                                        <path fill="#000" d="M1 1h7v7H1zM9 1h1v1H9zM11 1h2v1h-2zM15 1h1v1h-1zM17 1h7v7h-7zM2 2v5h5V2zM18 2v5h5V2zM3 3h3v3H3zM19 3h3v3h-3zM9 3h2v2H9zM13 3h1v1h-1zM15 3h1v2h-1zM10 5h1v1h-1zM12 5h1v3h-1zM14 5h2v1h-2zM1 9h1v1H1zM3 9h1v2H3zM5 9h2v1H5zM8 9h2v1H8zM11 9h2v2h-2zM14 9h1v1h-1zM16 9h3v1h-3zM21 9h1v1h-1zM23 9h1v3h-1zM2 10h1v1H2zM6 10h1v1H6zM10 10h1v3h-1zM15 10h1v1h-1zM18 10h2v1h-2zM4 11h2v1H4zM7 11h1v2H7zM13 11h1v2h-1zM17 11h1v1h-1zM20 11h2v1h-2zM1 12h2v1H1zM5 12h1v1H5zM9 12h1v2H9zM14 12h2v1h-2zM18 12h1v1h-1zM22 12h1v1h-1zM3 13h1v1H3zM8 13h1v1H8zM11 13h1v1h-1zM16 13h1v2h-1zM20 13h1v1h-2v1h1zM1 14h1v1H1zM5 14h1v1H5zM7 14h1v1H7zM13 14h2v1h-2zM18 14h1v1h-1zM22 14h2v1h-2zM2 15h2v1H2zM9 15h1v1H9zM11 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM1 17h7v7H1zM9 17h2v1H9zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v2h-1zM19 17h1v1h-1zM21 17h3v1h-3zM2 18v5h5v-5zM10 18h1v1h-1zM12 18h1v2h-1zM14 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM3 19h3v3H3zM9 19h1v1H9zM15 19h1v1h-1zM17 19h1v1h-1zM21 19h2v1h-2zM10 20h2v1h-2zM14 20h2v1h-2zM18 20h2v2h-2zM22 20h1v1h-1zM9 21h1v2H9zM12 21h2v1h-2zM16 21h1v1h-1zM21 21h1v2h-1zM23 21h1v1h-1zM11 22h1v1h-1zM15 22h2v1h-2zM19 22h1v1h-1zM10 23h4v1h-4zM16 23h2v1h-2zM20 23h3v1h-3z"/>
+                                    </svg>
+                                </div>
+
+                                <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.75rem; color: #a1a1aa;">
+                                    <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: pulse 1.5s infinite;"></span>
+                                    <span>Обновление через: <strong style="color: #fff;" id="mob-countdown">48 с</strong></span>
+                                </div>
+
+                                <div style="margin-top: 12px; font-size: 0.7rem; color: #71717a; word-break: break-all; font-family: monospace;">
+                                    v1.tkt-001.usr-artem-001.8a2b3c4d5e...
+                                </div>
+                            </div>
+
+                            <div style="padding: 16px; margin-top: auto;">
+                                <button id="mob-scan-btn" class="btn btn-primary" style="width: 100%; font-size: 0.8rem; justify-content: center; background: #7c3aed;">
+                                    📷 Сканировать волонтером
+                                </button>
+                                <div id="mob-scan-result" style="font-size: 0.75rem; text-align: center; margin-top: 8px; min-height: 20px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: HMAC crypto tickets -->
+            <section id="lab7-crypto" class="tab-pane">
+                <div class="section-header">
+                    <h2>Криптографический модуль HMAC-SHA256 и анти-скриншот</h2>
+                    <p>Для защиты билетов от подделок и совместного использования скриншотов реализован протокол динамических токенов с серверным секретом.</p>
+                </div>
+
+
+                <div class="lab7-diagram-stack">
+                    <div>
+                        <h4>Жизненный цикл билета (State Machine)</h4>
+                        <img src="../diagrams/lab7/ticket_lifecycle_state.svg" alt="Конечный автомат жизненного цикла билета" loading="lazy">
+                    </div>
+                    <div>
+                        <h4>Протокол верификации чекина волонтером</h4>
+                        <img src="../diagrams/lab7/checkin_flow.svg" alt="Диаграмма верификации билетов и чекина волонтером" loading="lazy">
+                    </div>
+                </div>
+
+                <div class="interactive-widget">
+                    <h3>Интерактивный симулятор крипто-токена билета</h3>
+                    <p style="color: var(--text-muted); font-size: 0.88rem;">
+                        Попробуйте изменить любой символ в токене, чтобы увидеть, как сервер отсекает фальсифицированные билеты константным сравнением <code>hmac.compare_digest</code>:
                     </p>
 
-                    <div class="lab7-web-preview">
-                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #27272a; padding-bottom: 12px; margin-bottom: 16px;">
-                            <div style="font-weight: 700; font-size: 1.1rem; color: #a78bfa;">CampusMeet Catalog</div>
-                            <span class="lab7-badge-pill lab7-badge-success">● API Online</span>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0;">
+                        <div style="flex: 1; min-width: 200px;">
+                            <label class="lab7-input-label">Ticket ID</label>
+                            <input type="text" id="crypto-tkt-id" value="tkt-artem-001" class="lab7-input">
                         </div>
-                        <div style="display: flex; gap: 8px; margin-bottom: 16px;">
-                            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 4px 10px; background: #7c3aed; color: #fff;">Все</button>
-                            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 4px 10px;">Митапы</button>
-                            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 4px 10px;">Хакатоны</button>
-                            <button class="btn btn-secondary" style="font-size: 0.75rem; padding: 4px 10px;">Воркшопы</button>
+                        <div style="flex: 1; min-width: 200px;">
+                            <label class="lab7-input-label">User ID</label>
+                            <input type="text" id="crypto-usr-id" value="usr-artem-001" class="lab7-input">
                         </div>
-                        <div style="background: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 12px; margin-bottom: 12px;">
-                            <div style="display: flex; justify-content: space-between;">
-                                <strong>CampusMeet: AI & Web Tech</strong>
-                                <span class="lab7-badge-pill lab7-badge-success">Свободно: 1 / 2</span>
-                            </div>
-                            <div style="font-size: 0.8rem; color: #a1a1aa; margin-top: 4px;">ФПМИ БГУ, ауд. 512 • 20 ноября, 14:00</div>
-                            <div style="margin-top: 10px; height: 6px; background: #27272a; border-radius: 3px; overflow: hidden;">
-                                <div style="width: 50%; height: 100%; background: #10b981;"></div>
-                            </div>
+                        <div style="flex: 1; min-width: 200px;">
+                            <label class="lab7-input-label">Event ID</label>
+                            <input type="text" id="crypto-evt-id" value="ev-campusmeet-2026" class="lab7-input">
                         </div>
-                        <div style="background: #18181b; border: 1px solid #27272a; border-radius: 8px; padding: 12px;">
-                            <div style="display: flex; justify-content: space-between;">
-                                <strong>BSU Winter AI Hackathon</strong>
-                                <span class="lab7-badge-pill lab7-badge-purple">Свободно: 50 / 50</span>
-                            </div>
-                            <div style="font-size: 0.8rem; color: #a1a1aa; margin-top: 4px;">Хакатон-коворкинг БГУ • 5 декабря, 09:00</div>
-                            <div style="margin-top: 10px; height: 6px; background: #27272a; border-radius: 3px; overflow: hidden;">
-                                <div style="width: 0%; height: 100%; background: #7c3aed;"></div>
-                            </div>
+                    </div>
+
+                    <div style="margin: 16px 0;">
+                        <label class="lab7-input-label">Сформированный токен (v1.ticket.user.signature)</label>
+                        <input type="text" id="crypto-token-preview" class="lab7-input" style="font-family: var(--font-mono); color: #10b981;" spellcheck="false" autocomplete="off">
+                    </div>
+
+                    <div style="display: flex; gap: 12px; align-items: center;">
+                        <button class="btn btn-secondary" onclick="tamperCryptoToken()">Модифицировать токен (имитация подделки)</button>
+                        <button class="btn btn-primary" onclick="verifyCryptoToken()">Проверить подлинность через API</button>
+                        <span id="crypto-verify-verdict" style="font-weight: 600; font-size: 0.9rem;"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: Automated tests -->
+            <section id="lab7-tests" class="tab-pane">
+                <div class="section-header">
+                    <h2>Автоматизированное тестирование (53 теста)</h2>
+                    <p>Тестовый набор объединяет 34 теста обратной совместимости ЛР4 и 19 новых интеграционных тестов ЛР7. Все 53 теста выполняются за 1.74 секунды с суммарным покрытием 83%.</p>
+                </div>
+
+
+                <div class="lab7-figure">
+                    <h3>Диаграмма последовательности: Квотирование, Waitlist и авто-продвижение</h3>
+                    <img src="../diagrams/lab7/waitlist_sequence.svg" alt="Диаграмма последовательности квотирования и Waitlist" loading="lazy">
+                </div>
+
+                <div class="interactive-widget">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <h3 style="margin: 0;">Сводная матрица тестов pytest</h3>
+                        <span class="lab7-badge-pill lab7-badge-success">53 / 53 Passed (100%)</span>
+                    </div>
+
+                    <div style="max-height: 380px; overflow-y: auto; border: 1px solid var(--border-subtle); border-radius: 8px;">
+                        <table class="lab7-test-table">
+                            <thead>
+                                <tr>
+                                    <th>Тестовый метод</th>
+                                    <th>Проверяемый сценарий</th>
+                                    <th>Модуль</th>
+                                    <th style="text-align: right;">Статус</th>
+                                </tr>
+                            </thead>
+                            <tbody id="test-table-body">
+                                <tr><td style="font-family: var(--font-mono);">test_health_check</td><td>Проверка жизнеспособности сервиса</td><td>app.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_auth_token_for_roles</td><td>Выдача токенов для ролей attendee, volunteer, organizer</td><td>app.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_list_events</td><td>Каталог мероприятий, пагинация, свободные места</td><td>store.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_filter_events_by_type</td><td>Фильтрация каталога по типу события (hackathon)</td><td>store.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_create_event_organizer_permission</td><td>Создание события организатором (201 Created)</td><td>app.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_create_event_forbidden_for_attendee</td><td>Запрет создания события обычным участником (403)</td><td>app.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_venues_endpoints</td><td>Список аудиторий БГУ (512, 609, коворкинг)</td><td>store.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_attendee_registration_and_hmac_ticket</td><td>Регистрация на событие и выдача билета с HMAC</td><td>crypto.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_duplicate_registration_rejected</td><td>Защита от повторной регистрации (409 Conflict)</td><td>store.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_idempotency_replay</td><td>Идемпотентный возврат того же билета по ключу</td><td>store.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_waitlist_and_automatic_promotion</td><td>Помещение в очередь и продвижение при отмене</td><td>store.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_check_in_flow_granted_and_duplicate_denied</td><td>Сканирование: GRANTED -> DENIED_ALREADY_USED (409)</td><td>store.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_check_in_invalid_payload_rejected</td><td>Отклонение поддельного или битого токена (404)</td><td>crypto.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_check_in_forbidden_for_non_volunteer</td><td>Запрет сканирования не-волонтером (403 Forbidden)</td><td>app.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                                <tr><td style="font-family: var(--font-mono);">test_crypto_signing_and_tamper_detection</td><td>Модульный тест детекции взлома подписи HMAC</td><td>crypto.py</td><td style="text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: Docker & CI/CD -->
+            <section id="lab7-ci-docker" class="tab-pane">
+                <div class="section-header">
+                    <h2>Контейнеризация и GitHub Actions CI/CD</h2>
+                    <p>Контейнеризация сервиса на базе Dockerfile и автоматический пайплайн непрерывной интеграции гарантируют надежность поставки в продакшн:</p>
+                </div>
+
+
+                <div style="margin-bottom: 28px;">
+                    <h3>Конвейер непрерывной интеграции GitHub Actions</h3>
+                    <img src="../diagrams/lab7/ci_cd_pipeline.svg" alt="Конвейер непрерывной интеграции GitHub Actions CI/CD" loading="lazy">
+                </div>
+
+                <div class="grid-2col" style="gap: 24px;">
+                    <div class="profile-card">
+                        <span class="persona-tag tag-success">Docker Контейнер</span>
+                        <h3>Параметры Dockerfile</h3>
+                        <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 0.9rem;">
+                            <li><strong>Базовый образ:</strong> <code>python:3.12-slim</code> (минимальный вес).</li>
+                            <li><strong>Безопасность:</strong> Запуск от пользователя <code>campusmeet</code> (UID 10001).</li>
+                            <li><strong>Статика:</strong> Монтирование директорий <code>web/</code> и <code>mobile/</code>.</li>
+                            <li><strong>Здоровье:</strong> Встроенный опросник <code>HEALTHCHECK</code> каждые 5 секунд.</li>
+                        </ul>
+                    </div>
+
+                    <div class="profile-card">
+                        <span class="persona-tag tag-primary">GitHub Actions</span>
+                        <h3>Этапы пайплайна ci.yml</h3>
+                        <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 0.9rem;">
+                            <li>1. Сервисный контейнер PostgreSQL 16.</li>
+                            <li>2. Линтинг Ruff и Flake8 (PEP 8).</li>
+                            <li>3. Контроль неизменности схемы OpenAPI (33 операции).</li>
+                            <li>4. Запуск 53 тестов с формированием отчета coverage.</li>
+                            <li>5. Сборка Docker-образа и запуск HTTP Smoke Test.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: Academic Markdown Report -->
+            <section id="lab7-report-view" class="tab-pane">
+                <div class="section-header">
+                    <h2>Академический отчет по лабораторной работе №7</h2>
+                    <p>Полный текст отчета: архитектура FastAPI, бизнес-логика квот и Waitlist, крипто-билеты HMAC-SHA256, клиентские экраны, тестирование, Docker и CI/CD</p>
+                </div>
+
+                <div class="profile-card" style="margin-bottom: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                        <div>
+                            <h3 style="margin: 0 0 4px 0;">Документ: docs/reports/Lab7_report.md</h3>
+                            <p style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Отчет встроен в страницу; полноэкранный просмотр — с оглавлением, режимом исходника и скачиванием .md</p>
                         </div>
+                        <a href="../reports/Lab7_report.md" class="btn btn-primary" data-report-id="lab7">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                            Открыть в полноэкранном просмотре
+                        </a>
                     </div>
                 </div>
 
-                <!-- Mobile Client Preview -->
-                <div>
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                        <h3>Мобильный клиент: AMOLED Pass</h3>
-                        <span class="lab7-badge-pill lab7-badge-success">iPhone 16 Pro AMOLED</span>
-                    </div>
-                    <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 16px;">
-                        Смонтирован по маршруту <code>/mobile/</code>. Эмулирует пропуск Apple/Google Wallet с динамической SVG QR-матрицей, 60-секундным анти-скриншот таймером и интерактивным сканером волонтера.
-                    </p>
-
-                    <div class="lab7-phone-frame">
-                        <div class="lab7-phone-notch"></div>
-                        <div style="font-size: 0.75rem; text-align: center; color: #a1a1aa; margin-bottom: 8px;">CAMPUSMEET PASS</div>
-                        <div class="lab7-ticket-card">
-                            <span class="lab7-badge-pill lab7-badge-success" id="mob-pass-status">● БИЛЕТ АКТИВЕН</span>
-                            <h4 style="margin: 8px 0 4px; font-size: 0.95rem;">CampusMeet 2026</h4>
-                            <div style="font-size: 0.75rem; color: #71717a;">ФПМИ БГУ, ауд. 512</div>
-
-                            <div class="lab7-qr-box">
-                                <svg width="130" height="130" viewBox="0 0 25 25">
-                                    <path fill="#000" d="M1 1h7v7H1zM9 1h1v1H9zM11 1h2v1h-2zM15 1h1v1h-1zM17 1h7v7h-7zM2 2v5h5V2zM18 2v5h5V2zM3 3h3v3H3zM19 3h3v3h-3zM9 3h2v2H9zM13 3h1v1h-1zM15 3h1v2h-1zM10 5h1v1h-1zM12 5h1v3h-1zM14 5h2v1h-2zM1 9h1v1H1zM3 9h1v2H3zM5 9h2v1H5zM8 9h2v1H8zM11 9h2v2h-2zM14 9h1v1h-1zM16 9h3v1h-3zM21 9h1v1h-1zM23 9h1v3h-1zM2 10h1v1H2zM6 10h1v1H6zM10 10h1v3h-1zM15 10h1v1h-1zM18 10h2v1h-2zM4 11h2v1H4zM7 11h1v2H7zM13 11h1v2h-1zM17 11h1v1h-1zM20 11h2v1h-2zM1 12h2v1H1zM5 12h1v1H5zM9 12h1v2H9zM14 12h2v1h-2zM18 12h1v1h-1zM22 12h1v1h-1zM3 13h1v1H3zM8 13h1v1H8zM11 13h1v1h-1zM16 13h1v2h-1zM20 13h1v1h-2v1h1zM1 14h1v1H1zM5 14h1v1H5zM7 14h1v1H7zM13 14h2v1h-2zM18 14h1v1h-1zM22 14h2v1h-2zM2 15h2v1H2zM9 15h1v1H9zM11 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM1 17h7v7H1zM9 17h2v1H9zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v2h-1zM19 17h1v1h-1zM21 17h3v1h-3zM2 18v5h5v-5zM10 18h1v1h-1zM12 18h1v2h-1zM14 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM3 19h3v3H3zM9 19h1v1H9zM15 19h1v1h-1zM17 19h1v1h-1zM21 19h2v1h-2zM10 20h2v1h-2zM14 20h2v1h-2zM18 20h2v2h-2zM22 20h1v1h-1zM9 21h1v2H9zM12 21h2v1h-2zM16 21h1v1h-1zM21 21h1v2h-1zM23 21h1v1h-1zM11 22h1v1h-1zM15 22h2v1h-2zM19 22h1v1h-1zM10 23h4v1h-4zM16 23h2v1h-2zM20 23h3v1h-3z"/>
-                                </svg>
-                            </div>
-
-                            <div style="display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 0.75rem; color: #a1a1aa;">
-                                <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981; animation: pulse 1.5s infinite;"></span>
-                                <span>Обновление через: <strong style="color: #fff;" id="mob-countdown">48 с</strong></span>
-                            </div>
-
-                            <div style="margin-top: 12px; font-size: 0.7rem; color: #71717a; word-break: break-all; font-family: monospace;">
-                                v1.tkt-001.usr-artem-001.8a2b3c4d5e...
-                            </div>
-                        </div>
-
-                        <div style="padding: 16px; margin-top: auto;">
-                            <button id="mob-scan-btn" class="btn btn-primary" style="width: 100%; font-size: 0.8rem; justify-content: center; background: #7c3aed;">
-                                📷 Сканировать волонтером
-                            </button>
-                            <div id="mob-scan-result" style="font-size: 0.75rem; text-align: center; margin-top: 8px; min-height: 20px;"></div>
+                <div class="lab7-report-card">
+                    <div id="markdown-report-container" class="report-document">
+                        <div style="text-align: center; color: var(--text-muted); padding: 40px;">
+                            Загрузка академического отчета...
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Section 3: Crypto -->
-        <section id="lab7-crypto" class="content-section">
-            <h2>03. Криптографический модуль HMAC-SHA256 и анти-скриншот</h2>
-            <p>
-                Для защиты билетов от подделок и совместного использования скриншотов реализован протокол динамических токенов с серверным секретом.
-            </p>
-
-            <div class="two-col" style="margin: 20px 0 28px;">
-                <div>
-                    <h4>Жизненный цикл билета (State Machine)</h4>
-                    <img src="../diagrams/lab7/ticket_lifecycle_state.svg" alt="Конечный автомат жизненного цикла билета" style="width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: #ffffff; padding: 8px; margin-top: 6px;"/>
-                </div>
-                <div>
-                    <h4>Протокол верификации чекина волонтером</h4>
-                    <img src="../diagrams/lab7/checkin_flow.svg" alt="Диаграмма верификации билетов и чекина волонтером" style="width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: #ffffff; padding: 8px; margin-top: 6px;"/>
-                </div>
-            </div>
-
-            <div class="interactive-widget">
-                <h3>Интерактивный симулятор крипто-токена билета</h3>
-                <p style="color: var(--text-muted); font-size: 0.88rem;">
-                    Попробуйте изменить любой символ в токене, чтобы увидеть, как сервер отсекает фальсифицированные билеты константным сравнением <code>hmac.compare_digest</code>:
-                </p>
-
-                <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0;">
-                    <div style="flex: 1; min-width: 200px;">
-                        <label style="font-size: 0.75rem; color: var(--text-muted);">Ticket ID</label>
-                        <input type="text" id="crypto-tkt-id" value="tkt-artem-001" class="omnibox-input" style="margin-top: 4px;">
-                    </div>
-                    <div style="flex: 1; min-width: 200px;">
-                        <label style="font-size: 0.75rem; color: var(--text-muted);">User ID</label>
-                        <input type="text" id="crypto-usr-id" value="usr-artem-001" class="omnibox-input" style="margin-top: 4px;">
-                    </div>
-                    <div style="flex: 1; min-width: 200px;">
-                        <label style="font-size: 0.75rem; color: var(--text-muted);">Event ID</label>
-                        <input type="text" id="crypto-evt-id" value="ev-campusmeet-2026" class="omnibox-input" style="margin-top: 4px;">
-                    </div>
-                </div>
-
-                <div style="margin: 16px 0;">
-                    <label style="font-size: 0.75rem; color: var(--text-muted);">Сформированный токен (v1.ticket.user.signature)</label>
-                    <input type="text" id="crypto-token-preview" class="omnibox-input" style="margin-top: 4px; font-family: monospace; color: #10b981;" readonly>
-                </div>
-
-                <div style="display: flex; gap: 12px; align-items: center;">
-                    <button class="btn btn-secondary" onclick="tamperCryptoToken()">Модифицировать токен (имитация подделки)</button>
-                    <button class="btn btn-primary" onclick="verifyCryptoToken()">Проверить подлинность через API</button>
-                    <span id="crypto-verify-verdict" style="font-weight: 600; font-size: 0.9rem;"></span>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 4: Tests -->
-        <section id="lab7-tests" class="content-section">
-            <h2>04. Автоматизированное тестирование (53 теста)</h2>
-            <p>
-                Тестовый набор объединяет 34 теста обратной совместимости ЛР4 и 19 новых интеграционных тестов ЛР7. Все 53 теста выполняются за 1.74 секунды с суммарным покрытием 83%.
-            </p>
-
-            <div style="margin: 20px 0 28px;">
-                <h3>Диаграмма последовательности: Квотирование, Waitlist и авто-продвижение</h3>
-                <img src="../diagrams/lab7/waitlist_sequence.svg" alt="Диаграмма последовательности квотирования и Waitlist" style="width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: #ffffff; padding: 10px; margin-top: 8px;"/>
-            </div>
-
-            <div class="interactive-widget">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-                    <h3 style="margin: 0;">Сводная матрица тестов pytest</h3>
-                    <span class="lab7-badge-pill lab7-badge-success">53 / 53 Passed (100%)</span>
-                </div>
-
-                <div style="max-height: 380px; overflow-y: auto; border: 1px solid var(--border-subtle); border-radius: 8px;">
-                    <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
-                        <thead>
-                            <tr style="background: var(--surface-secondary); text-align: left; border-bottom: 1px solid var(--border-subtle);">
-                                <th style="padding: 10px 14px;">Тестовый метод</th>
-                                <th style="padding: 10px 14px;">Проверяемый сценарий</th>
-                                <th style="padding: 10px 14px;">Модуль</th>
-                                <th style="padding: 10px 14px; text-align: right;">Статус</th>
-                            </tr>
-                        </thead>
-                        <tbody id="test-table-body">
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_health_check</td><td style="padding: 8px 14px;">Проверка жизнеспособности сервиса</td><td style="padding: 8px 14px;">app.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_auth_token_for_roles</td><td style="padding: 8px 14px;">Выдача токенов для ролей attendee, volunteer, organizer</td><td style="padding: 8px 14px;">app.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_list_events</td><td style="padding: 8px 14px;">Каталог мероприятий, пагинация, свободные места</td><td style="padding: 8px 14px;">store.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_filter_events_by_type</td><td style="padding: 8px 14px;">Фильтрация каталога по типу события (hackathon)</td><td style="padding: 8px 14px;">store.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_create_event_organizer_permission</td><td style="padding: 8px 14px;">Создание события организатором (201 Created)</td><td style="padding: 8px 14px;">app.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_create_event_forbidden_for_attendee</td><td style="padding: 8px 14px;">Запрет создания события обычным участником (403)</td><td style="padding: 8px 14px;">app.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_venues_endpoints</td><td style="padding: 8px 14px;">Список аудиторий БГУ (512, 609, коворкинг)</td><td style="padding: 8px 14px;">store.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_attendee_registration_and_hmac_ticket</td><td style="padding: 8px 14px;">Регистрация на событие и выдача билета с HMAC</td><td style="padding: 8px 14px;">crypto.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_duplicate_registration_rejected</td><td style="padding: 8px 14px;">Защита от повторной регистрации (409 Conflict)</td><td style="padding: 8px 14px;">store.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_idempotency_replay</td><td style="padding: 8px 14px;">Идемпотентный возврат того же билета по ключу</td><td style="padding: 8px 14px;">store.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_waitlist_and_automatic_promotion</td><td style="padding: 8px 14px;">Помещение в очередь и продвижение при отмене</td><td style="padding: 8px 14px;">store.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_check_in_flow_granted_and_duplicate_denied</td><td style="padding: 8px 14px;">Сканирование: GRANTED -> DENIED_ALREADY_USED (409)</td><td style="padding: 8px 14px;">store.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_check_in_invalid_payload_rejected</td><td style="padding: 8px 14px;">Отклонение поддельного или битого токена (404)</td><td style="padding: 8px 14px;">crypto.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_check_in_forbidden_for_non_volunteer</td><td style="padding: 8px 14px;">Запрет сканирования не-волонтером (403 Forbidden)</td><td style="padding: 8px 14px;">app.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                            <tr><td style="padding: 8px 14px; font-family: monospace;">test_crypto_signing_and_tamper_detection</td><td style="padding: 8px 14px;">Модульный тест детекции взлома подписи HMAC</td><td style="padding: 8px 14px;">crypto.py</td><td style="padding: 8px 14px; text-align: right; color: #10b981; font-weight: 700;">PASSED</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 5: CI/CD & Docker -->
-        <section id="lab7-ci-docker" class="content-section">
-            <h2>05. Контейнеризация и GitHub Actions CI/CD</h2>
-            <p>
-                Контейнеризация сервиса на базе Dockerfile и автоматический пайплайн непрерывной интеграции гарантируют надежность поставки в продакшн:
-            </p>
-
-            <div style="margin-bottom: 28px;">
-                <h3>Конвейер непрерывной интеграции GitHub Actions</h3>
-                <img src="../diagrams/lab7/ci_cd_pipeline.svg" alt="Конвейер непрерывной интеграции GitHub Actions CI/CD" style="width: 100%; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: #ffffff; padding: 10px; margin-top: 8px;"/>
-            </div>
-
-            <div class="two-col">
-                <div class="profile-card">
-                    <span class="persona-tag tag-success">Docker Контейнер</span>
-                    <h3>Параметры Dockerfile</h3>
-                    <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 0.9rem;">
-                        <li><strong>Базовый образ:</strong> <code>python:3.12-slim</code> (минимальный вес).</li>
-                        <li><strong>Безопасность:</strong> Запуск от пользователя <code>campusmeet</code> (UID 10001).</li>
-                        <li><strong>Статика:</strong> Монтирование директорий <code>web/</code> и <code>mobile/</code>.</li>
-                        <li><strong>Здоровье:</strong> Встроенный опросник <code>HEALTHCHECK</code> каждые 5 секунд.</li>
-                    </ul>
-                </div>
-
-                <div class="profile-card">
-                    <span class="persona-tag tag-primary">GitHub Actions</span>
-                    <h3>Этапы пайплайна ci.yml</h3>
-                    <ul style="padding-left: 20px; line-height: 1.8; color: var(--text-muted); font-size: 0.9rem;">
-                        <li>1. Сервисный контейнер PostgreSQL 16.</li>
-                        <li>2. Линтинг Ruff и Flake8 (PEP 8).</li>
-                        <li>3. Контроль неизменности схемы OpenAPI (33 операции).</li>
-                        <li>4. Запуск 53 тестов с формированием отчета coverage.</li>
-                        <li>5. Сборка Docker-образа и запуск HTTP Smoke Test.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section 6: Report -->
-        <section id="report-lab7" class="content-section">
-            <h2>06. Академический отчет по лабораторной работе №7</h2>
-            <div id="report-container" class="report-markdown-view">
-                <div style="text-align: center; padding: 40px; color: var(--text-muted);">
-                    Загрузка академического отчета...
-                </div>
-            </div>
-        </section>
-
-        <!-- Page Footer Navigation -->
-        <div class="doc-footer">
-            <nav class="doc-pager">
+            <!-- Bottom Pagination Navigation -->
+            <nav class="page-nav-pager" aria-label="Навигация по разделам курса">
                 <a href="lab6.html" class="pager-card pager-prev">
-                    <span class="pager-direction">← Предыдущая работа</span>
+                    <span class="pager-caption">← ПРЕДЫДУЩИЙ РАЗДЕЛ</span>
                     <span class="pager-title">Лабораторная работа №6</span>
                     <span class="pager-desc">Тестирование и количественная оценка интерфейса (GOMS, TLM, SUS)</span>
                 </a>
                 <a href="wiki.html" class="pager-card pager-next">
-                    <span class="pager-direction">Следующий раздел →</span>
+                    <span class="pager-caption">СЛЕДУЮЩИЙ РАЗДЕЛ →</span>
                     <span class="pager-title">База знаний (Wiki)</span>
                     <span class="pager-desc">Архитектурный паспорт экосистемы, схема БД и регламенты</span>
                 </a>
             </nav>
+
         </div>
     </main>
 
@@ -636,6 +732,7 @@ curl -s http://127.0.0.1:8000/api/v1/health | jq
 
     <!-- Vendor Libraries -->
     <script src="../js/vendor/marked.min.js"></script>
+    <script src="../js/data/navigation.js"></script>
 
     <!-- Structured Data Modules -->
     <script src="../js/data/search.js"></script>
@@ -644,6 +741,7 @@ curl -s http://127.0.0.1:8000/api/v1/health | jq
     <!-- Client Functional Modules -->
     <script src="../js/modules/renderers.js"></script>
     <script src="../js/modules/router.js"></script>
+    <script src="../js/data/diagram-pages.js"></script>
     <script src="../js/modules/diagram-gestures.js"></script>
     <script src="../js/modules/lightbox.js"></script>
     <script src="../js/modules/omnibox.js"></script>
@@ -673,9 +771,18 @@ curl -s http://127.0.0.1:8000/api/v1/health | jq
             document.getElementById('crypto-verify-verdict').textContent = '';
         }
 
+        function expectedCryptoToken() {
+            return computeDummyHmac(
+                document.getElementById('crypto-tkt-id').value,
+                document.getElementById('crypto-usr-id').value,
+                document.getElementById('crypto-evt-id').value
+            );
+        }
+
         function tamperCryptoToken() {
             const prev = document.getElementById('crypto-token-preview');
-            prev.value = prev.value.slice(0, -4) + 'dead';
+            const tail = prev.value.slice(-4);
+            prev.value = prev.value.slice(0, -4) + (tail === 'dead' ? 'beef' : 'dead');
             const v = document.getElementById('crypto-verify-verdict');
             v.textContent = 'Токен модифицирован!';
             v.style.color = '#ef4444';
@@ -684,7 +791,7 @@ curl -s http://127.0.0.1:8000/api/v1/health | jq
         function verifyCryptoToken() {
             const val = document.getElementById('crypto-token-preview').value;
             const v = document.getElementById('crypto-verify-verdict');
-            if (val.endsWith('dead')) {
+            if (val !== expectedCryptoToken()) {
                 v.textContent = '❌ 404/403: ПОДДЕЛЬНАЯ ПОДПИСЬ ОТКЛОНЕНА';
                 v.style.color = '#ef4444';
             } else {
@@ -693,12 +800,77 @@ curl -s http://127.0.0.1:8000/api/v1/health | jq
             }
         }
 
+        // Load Academic Markdown Report (embedded via js/data/reports.js for offline use)
+        function slugifyHeading(text) {
+            return text.trim().toLowerCase()
+                .replace(/[^\p{L}\p{N}\s-]/gu, '')
+                .replace(/\s/g, '-');
+        }
+
+        function loadMarkdownReport() {
+            const container = document.getElementById('markdown-report-container');
+            if (!container) return;
+
+            const reportMd = (window.CampusMeetReports && window.CampusMeetReports['Lab7_report.md']) || '';
+            if (!reportMd) {
+                container.innerHTML = '<p style="text-align: center; color: var(--text-muted);">Отчет не найден. Откройте <a href="../reports/Lab7_report.md">Lab7_report.md</a>.</p>';
+                return;
+            }
+
+            if (typeof marked !== 'undefined') {
+                container.innerHTML = marked.parse(reportMd);
+            } else {
+                container.innerHTML = '<pre style="white-space: pre-wrap;">' + reportMd.replace(/</g, '&lt;') + '</pre>';
+                return;
+            }
+
+            // GitHub-style heading anchors so the report's table of contents works
+            const used = {};
+            container.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(function (h) {
+                let id = slugifyHeading(h.textContent);
+                if (used[id] !== undefined) { used[id] += 1; id += '-' + used[id]; } else { used[id] = 0; }
+                h.id = id;
+            });
+            container.addEventListener('click', function (e) {
+                const a = e.target.closest('a[href^="#"]');
+                if (!a) return;
+                const target = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+
+            // Render ```mermaid blocks as diagrams instead of raw source
+            container.querySelectorAll('pre > code.language-mermaid').forEach(function (code) {
+                const div = document.createElement('div');
+                div.className = 'mermaid';
+                div.textContent = code.textContent;
+                code.parentElement.replaceWith(div);
+            });
+            const reportPane = document.getElementById('lab7-report-view');
+            if (reportPane && reportPane.classList.contains('active') && typeof window.renderTabMermaid === 'function') {
+                window.renderTabMermaid(reportPane);
+            }
+
+            container.querySelectorAll('table').forEach(function (tbl) {
+                if (tbl.parentElement.classList.contains('table-responsive')) return;
+                const wrap = document.createElement('div');
+                wrap.className = 'table-responsive';
+                tbl.parentNode.insertBefore(wrap, tbl);
+                wrap.appendChild(tbl);
+            });
+        }
+
         // Mobile simulation logic
         let scanCount = 0;
         document.addEventListener('DOMContentLoaded', () => {
             refreshCryptoToken();
             ['crypto-tkt-id', 'crypto-usr-id', 'crypto-evt-id'].forEach(id => {
                 document.getElementById(id).addEventListener('input', refreshCryptoToken);
+            });
+            document.getElementById('crypto-token-preview').addEventListener('input', () => {
+                document.getElementById('crypto-verify-verdict').textContent = '';
             });
 
             const scanBtn = document.getElementById('mob-scan-btn');
@@ -727,13 +899,7 @@ curl -s http://127.0.0.1:8000/api/v1/health | jq
                 if (el) el.textContent = cd + ' с';
             }, 1000);
 
-            // Load Report Markdown
-            if (window.CampusMeetReports && window.CampusMeetReports['Lab7_report.md']) {
-                const container = document.getElementById('report-container');
-                if (container && window.marked) {
-                    container.innerHTML = marked.parse(window.CampusMeetReports['Lab7_report.md']);
-                }
-            }
+            loadMarkdownReport();
         });
     </script>
 </body>

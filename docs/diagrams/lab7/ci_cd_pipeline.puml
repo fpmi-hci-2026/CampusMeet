@@ -1,0 +1,56 @@
+@startuml
+skinparam monochrome false
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundcorner 6
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 50
+skinparam ArrowColor #2563EB
+
+skinparam node {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    FontColor #0F172A
+}
+
+skinparam artifact {
+    BackgroundColor #EFF6FF
+    BorderColor #2563EB
+    FontColor #0F172A
+}
+
+skinparam rectangle {
+    BackgroundColor #F1F5F9
+    BorderColor #64748B
+    FontColor #0F172A
+}
+
+title Конвейер непрерывной интеграции GitHub Actions (ci.yml)\n<size:12><font color=#475569>Автоматизированные проверки контрактов, линтинг, запуск 53 тестов и сборка Docker контейнера</font></size>
+
+rectangle "Триггер CI\n---\n• push (ветка lab7)\n• pull_request\n• workflow_dispatch" as Trigger
+
+node "Job 1: test (ubuntu-latest + PostgreSQL 16 Service Container)" as Job1 {
+    artifact "1. Setup Python 3.12 & PostgreSQL Service\n<b>READY (5s)</b>" as S1
+    artifact "2. Linting: ruff check & flake8 (PEP 8)\n<b>PASSED</b>" as S2
+    artifact "3. Contract Diff: export_contracts.py (33 routes)\n<b>ZERO DIFF</b>" as S3
+    artifact "4. Pytest Test Suite (53/53 passed, 83% coverage)\n<b>53/53 (1.7s)</b>" as S4
+    artifact "5. Apply Physical Schema (PostgreSQL DDL 17 tables)\n<b>SUCCESS</b>" as S5
+}
+
+node "Job 2: container" as Job2 {
+    artifact "Docker Build\n---\npython:3.12-slim образ\nПользователь: campusmeet" as D1
+    artifact "Healthcheck Loop\n---\ncurl http://.../api/v1/health\nSTATUS: OK (attempt 1)" as D2
+    artifact "Smoke HTTP Suite\n---\nscripts/smoke_http.py\nVERIFIED IN CONTAINER" as D3
+}
+
+Trigger -right-> S1
+S1 -down-> S2
+S2 -down-> S3
+S3 -down-> S4
+S4 -down-> S5
+S5 -right-> D1 : needs
+D1 -down-> D2
+D2 -down-> D3
+@enduml

@@ -1,0 +1,72 @@
+@startuml
+skinparam monochrome false
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultFontName Arial
+skinparam defaultFontSize 13
+skinparam roundcorner 6
+skinparam linetype polyline
+skinparam nodesep 35
+skinparam ranksep 70
+skinparam ArrowColor #2563EB
+
+skinparam actor {
+    BackgroundColor #F1F5F9
+    BorderColor #334155
+    FontColor #0F172A
+}
+
+skinparam component {
+    BackgroundColor #EFF6FF
+    BorderColor #2563EB
+    FontColor #0F172A
+}
+
+skinparam node {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    FontColor #0F172A
+}
+
+skinparam database {
+    BackgroundColor #F8FAFC
+    BorderColor #334155
+    FontColor #0F172A
+}
+
+title Контейнерная архитектура экосистемы CampusMeet (ЛР7)\n<size:12><font color=#475569>Взаимодействие клиентов, модульного FastAPI сервера, крипто-сервиса HMAC и транзакционного хранилища</font></size>
+
+
+rectangle "Действующие лица системы (Пользователи & Роли RBAC)" {
+    actor "Студент / Участник\n<size:11>Роль: student (поиск событий, бронь, waitlist)</size>" as Student
+    actor "Организатор / Преподаватель\n<size:11>Роль: organizer (квоты, публикация митапов)</size>" as Organizer
+    actor "Волонтер на входе\n<size:11>Роль: volunteer (проверка HMAC, очный check-in)</size>" as Volunteer
+}
+
+node "Клиентский уровень (First Page Starter Modules)" as ClientTier {
+    component "Web Event Catalog (/web/)\n---\nАдаптивный каталог событий, живой поиск с дебаунсом 300мс,\nфильтры категорий, цветовой индикатор квот и форма бронирования" <<SPA CLIENT>> as Web
+    component "Mobile Pass Screen (/mobile/)\n---\nЭлектронный пропуск iPhone 16 Pro (375x812 pt), динамический\nвекторный SVG QR-код, 60с таймер и эмулятор сканера волонтера" <<AMOLED PWA>> as Mobile
+}
+
+node "Серверная часть (FastAPI Application & Uvicorn ASGI Server • Python 3.12+)" as ServerTier {
+    component "API Gateway (app.py)\n---\n• 33 роута OpenAPI 3.0.3\n• CORS Middleware\n• Swagger UI (/docs)\n• ReDoc (/redoc)\n• Static mounts (/web, /mobile)\n• Healthcheck (/health)\n• RFC 7807 Exception Handlers" as Gateway
+    component "DTO Schemas (schemas.py)\n---\n• Pydantic v2 Core (Rust engine)\n• Строгая типизация моделей\n• EventCreate, EventResponse\n• RegistrationRequest / Ticket\n• CheckInRequest / Response\n• ProblemDetails (RFC 7807)\n• Field-level Validation Rules" as Schemas
+    component "Crypto Engine (crypto.py)\n---\n• HMAC-SHA256 подпись токена\n• v1.{tkt_id}.{usr_id}.{sig}\n• hmac.compare_digest\n• Защита от Timing Attacks\n• Офлайн верификация билетов\n• Tamper Detection (100% тест)\n• Регенерация секретного ключа" as Crypto
+    component "Business Logic (store.py)\n---\n• Атомарный учет квот мест\n• FIFO Waitlist очередь\n• Авто-повышение билетов\n• Idempotency-Key кэш\n• Check-in валидация\n• Журнал аудита check_in_logs\n• Встроенный seeded demo-store" as Store
+    Gateway -[hidden]right- Schemas
+    Schemas -[hidden]right- Crypto
+    Crypto -[hidden]right- Store
+}
+
+rectangle "Слой постоянного хранения данных (Relational Database Tier)" as DbTier {
+    database "SQLite 3 (WAL mode)\n<size:11>Локальный запуск & pytest (53 теста)</size>" as SQLite
+    database "PostgreSQL 16 (Alpine)\n<size:11>Docker Compose & Render Cloud</size>" as Postgres
+}
+
+Student --> Web
+Organizer --> Web
+Volunteer --> Mobile
+Web --> Gateway : REST API / Bearer Token
+Mobile --> Gateway : POST /check-ins & tickets
+Store --> DbTier : SQL Transactions (ACID)
+@enduml

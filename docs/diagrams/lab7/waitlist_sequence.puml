@@ -1,0 +1,63 @@
+@startuml
+skinparam monochrome false
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+autonumber
+
+skinparam sequence {
+    ArrowColor #2563EB
+    ActorBorderColor #334155
+    LifeLineBorderColor #64748B
+    LifeLineBackgroundColor #F1F5F9
+    ParticipantBorderColor #334155
+    ParticipantBackgroundColor #EFF6FF
+    FontColor #0F172A
+    MessageAlign center
+    ParticipantPadding 12
+    BoxPadding 10
+}
+skinparam responseMessageBelowArrow true
+
+title Квотирование, очередь ожидания (Waitlist) и авто-продвижение\n<size:12><font color=#475569>Сценарий заполнения мест (2/2), FIFO постановки в очередь и передачи квоты при отмене билета</font></size>
+
+actor "Артем\n(Участник)" as Artem
+actor "Влад\n(Кандидат)" as Vlad
+participant "FastAPI Сервер" as API
+database "База данных Store" as DB
+
+== ФАЗА 1: Квота мест исчерпана (2/2) — Влад становится в очередь ожидания (join_waitlist: true) ==
+
+Vlad -> API: POST /api/v1/registrations\n{ join_waitlist: true, user: "vlad" }
+activate API
+API -> DB: SELECT count(*) FROM tickets
+DB --> API: 2 билета (квота 2/2 исчерпана)
+API -> DB: INSERT waitlist_entries (FIFO pos=1)
+API --> Vlad: 201: { status: "waitlisted", pos: 1 }
+deactivate API
+
+== ФАЗА 2: Артем отменяет свой билет — Сервер автоматически повышает статус Влада (FIFO) ==
+
+Artem -> API: DELETE /api/v1/tickets/tkt-artem-001 (Bearer demo-artem)
+activate API
+API -> DB: UPDATE tickets status='cancelled'
+activate DB
+note right of DB
+  **FIFO Promotion:**
+  1. SELECT oldest waitlist
+  2. UPDATE tkt-vlad → registered
+  3. DELETE FROM waitlist
+end note
+deactivate DB
+API --> Artem: 200 OK: { id: "tkt-artem-001", status: "cancelled" }
+deactivate API
+
+== ФАЗА 3: Влад запрашивает свой профиль и получает активный билет с HMAC токеном ==
+
+Vlad -> API: GET /api/v1/tickets/tkt-vlad-001
+activate API
+API -> DB: SELECT * FROM tickets WHERE id=...
+DB --> API: status='registered', ticket_code=...
+API --> Vlad: 200 OK: { status: "registered", qr: "v1..." }
+deactivate API
+@enduml
