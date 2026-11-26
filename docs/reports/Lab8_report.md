@@ -457,7 +457,16 @@ flowchart LR
 * **Образ Web**: многоэтапная сборка (`deps` → `build` → `runtime`), BuildKit-кэш npm, запуск от непривилегированного пользователя `app` (uid 1001), размер 321 МБ.
 * **Облако**: `render.yaml` — Blueprint для API (секрет JWT генерирует Render, CORS ограничен доменом Vercel), деплой запускает CI после всех проверок; `vercel.json` — веб-клиент; `eas.json` — сборки мобильного приложения.
 
-> **Ограничение.** Публикация на Render, Vercel и EAS требует аккаунтов команды и секретов в репозиториях. Конфигурации и шаги CI подготовлены, но во время подготовки отчёта деплой не выполнялся: ссылки на облачные стенды появятся после подключения секретов. Демонстрация проводится локально через `docker compose up` или `npm run dev` + `npx expo start`.
+**Публикация в облаке (выполнена):**
+
+| Компонент | Платформа | Адрес |
+|:--|:--|:--|
+| API (FastAPI, Docker) | Render, Frankfurt, free | https://campusmeet-api.onrender.com/api/v1 · Swagger: https://campusmeet-api.onrender.com/docs |
+| Веб-приложение (Next.js) | Vercel | https://campusmeet-web.vercel.app |
+| Мобильное приложение, web-сборка | Vercel | https://campusmeet-mobile.vercel.app |
+| Мобильное приложение, нативно | Expo Go | `EXPO_PUBLIC_API_BASE_URL=https://campusmeet-api.onrender.com/api/v1 npx expo start --tunnel` |
+
+Секрет JWT сгенерирован Render и не хранится в репозитории; CORS ограничен доменами Vercel и локальными адресами разработки. Работа облачного стенда подтверждена тем же набором e2e-тестов Playwright (10/10: регистрация, запись на мероприятие, QR-билет, отмена, ассистент), запущенным против `campusmeet-web.vercel.app` и `campusmeet-api.onrender.com`. Особенность бесплатного тарифа Render: сервис засыпает через 15 минут без запросов (первый ответ ~30 с), а база SQLite на эфемерном диске пересоздаётся с демо-данными при каждом деплое.
 
 ---
 
@@ -599,7 +608,9 @@ return { kind: 'granted', mode: 'offline', ticketCode: ticket.ticket_code };
 | Веб-приложение | https://github.com/fpmi-hci-2026/CampusMeet-Web |
 | Мобильное приложение | https://github.com/fpmi-hci-2026/CampusMeet-Mobile |
 
-Демонстрация работы приложений:
+Облачные стенды: веб — https://campusmeet-web.vercel.app, мобильное (web-сборка) — https://campusmeet-mobile.vercel.app, API — https://campusmeet-api.onrender.com/docs.
+
+Демонстрация работы приложений локально:
 
 ```bash
 # 1. API + Web в контейнерах
